@@ -91,6 +91,15 @@ her to catch up.
 
 ## 5. Conventions established
 
+**Every build runs `python3 build.py`. No exceptions.** It bumps the version,
+writes the dated snapshot `PASTE-<version>.txt`, and regenerates the seven paste
+files. The snapshot is the point: a commit for an old build can only be rebuilt
+if a frozen copy of that build survives. Five builds between 31 Oct and 9 Nov
+2026 were published without one, could not be reconstructed afterwards, and had
+to be folded into a single commit — see `CHANGELOG.md`. Maddie minds about this:
+she wants GitHub to show the work, one commit per build, real dates.
+Build, then commit, then publish. In that order.
+
 **Drills** — each has `kind`: `"rep"` (catch/drop tallies) or `"play"` (chains).
 `drillStarts` maps drill name → yard line the ball is spotted on. 4by4 = own 10.
 

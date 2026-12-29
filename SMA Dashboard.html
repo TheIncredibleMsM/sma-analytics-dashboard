@@ -146,7 +146,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .modal{background:#fff;border-radius:17px 17px 0 0;padding:18px;width:100%;max-width:640px;max-height:90vh;overflow:auto}
 code{background:#eef1ed;padding:1px 5px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
 @media print{header,nav.tabs,.noprint{display:none!important}body{padding:0;background:#fff}
-  main{padding:0;max-width:none}.card{border:1px solid #ccc;break-inside:avoid}@page{margin:.5in}}
+  main{padding:0;max-width:none}.card{border:1px solid #ccc;break-inside:avoid}@page{margin:.5in}
+  /* A boy's own sheet is meant to come out on one page, so give it tighter
+     rules than the rest of the site: no page breaks inside a table, and the
+     printed title block (hidden on screen) stands in for the page header. */
+  .printonly{display:block!important}
+  #meArea table{break-inside:avoid}
+  #meArea .card{border:0;padding:0 0 10px 0}}
+.printonly{display:none}
+.sheet-hd{border-bottom:3px solid var(--brand);padding-bottom:8px;margin-bottom:14px}
+.sheet-hd b{font-size:24px;color:var(--brand);display:block;line-height:1.15}
+.sheet-hd span{font-size:12px;color:var(--ink2)}
+.bignum{font-size:28px;font-weight:700;color:var(--brand);line-height:1}
+.bigcap{font-size:10.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px}
 </style>
 </head>
 <body>
@@ -161,12 +174,14 @@ code{background:#eef1ed;padding:1px 5px;border-radius:4px;font-family:ui-monospa
   <section class="view" id="v-plays"><div id="playsArea"></div></section>
   <section class="view" id="v-game"><div id="gameArea"></div></section>
   <section class="view" id="v-more"><div id="moreArea"></div></section>
+  <section class="view" id="v-me"><div id="meArea"></div></section>
 </main>
 <nav class="tabs">
   <button data-view="board" class="on"><span class="ic">◆</span>The board</button>
   <button data-view="coach"><span class="ic">▲</span>For coaches</button>
   <button data-view="plays"><span class="ic">≡</span>Every play</button>
   <button data-view="game"><span class="ic">★</span>Games</button>
+  <button data-view="me"><span class="ic">▣</span>My stats</button>
 </nav>
 <script>
 "use strict";
@@ -176,7 +191,7 @@ code{background:#eef1ed;padding:1px 5px;border-radius:4px;font-family:ui-monospa
    this file with a newer one and the newer practices come with it.
    ========================================================================== */
 const BASELINE = {
-  "version": "2026-10-26h",
+  "version": "2026-12-29d",
   "team": "San Marcos Academy",
   "fieldLen": 100,
   "note": "",
@@ -215,12 +230,12 @@ const BASELINE = {
       "year": "Jr",
       "status": "active",
       "method": "Quarterback in the passing drills — he takes the relay and catches nearly everything, so a high catch rate here does not mean what it means for a receiver.",
-      "note": "On crutches since 28 Aug. Still out.",
+      "note": "Back for the Baytown Christian game on 7 November, where he caught the touchdown that ended it. The exact date he was cleared is not recorded - the spell is closed the day before his first appearance back.",
       "admin": "Injured at the 28 Aug game and on crutches. Anything wearing #40 from 2 Sep is somebody else — see #40B.",
       "out": [
         {
           "from": "2026-08-28",
-          "to": null,
+          "to": "2026-11-06",
           "why": "out — injured"
         }
       ]
@@ -418,7 +433,8 @@ const BASELINE = {
       "alias": [
         "25B"
       ],
-      "admin": "Ash wore 25B until the end of August and wears 22 now. Both numbers count as the same player. Game #51."
+      "admin": "Ash wore 25B until the end of August and wears 22 now. Both numbers count as the same player. Game #51.",
+      "note": "Game #51. Nothing is charted to him in a game: the plays once filed under 22 were Raine Marsh's game number. Coach Followell's export credits him with 11 rushing yards, one catch for 16 and 10 passing yards across the season."
     },
     {
       "num": "5B",
@@ -584,6 +600,13 @@ const BASELINE = {
       "note": "Warm-up before the first game — a Pat-N-Go and a 4x4, both translated back into practice numbers so they sit with the rest of the season. The game itself is on the Games tab."
     },
     {
+      "id": "p0828g",
+      "date": "2026-08-28",
+      "session": "Evening",
+      "weather": {},
+      "note": "The Fredericksburg game, charted play by play. Game jerseys translated to practice numbers."
+    },
+    {
       "id": "p0831",
       "date": "2026-08-31",
       "session": "Afternoon",
@@ -619,6 +642,13 @@ const BASELINE = {
       "session": "Evening",
       "weather": {},
       "note": "Warm-up before the away game at Lutheran High School. Recorded in game jerseys and translated back to practice numbers so it sits with the rest of the season. Ash wore 51, Aiden wore 25 — the same number he wears at practice. #41 (Siwoo) kicked throughout and was repeatedly good. The game itself is on the Games tab."
+    },
+    {
+      "id": "p0904g",
+      "date": "2026-09-04",
+      "session": "Evening",
+      "weather": {},
+      "note": "The Lutheran game, charted play by play. Game jerseys translated to practice numbers."
     },
     {
       "id": "p0907",
@@ -663,6 +693,13 @@ const BASELINE = {
       "note": "Warm-up before the away game at Prairie Lea. Recorded in game jerseys and translated back to practice numbers. #66 and #10 snapping to Coach on the left; Dom and Aiden to Major on the right. Five sets: short, outs, long, outs again, then super long. The game itself is on the Games tab."
     },
     {
+      "id": "p0912g",
+      "date": "2026-09-12",
+      "session": "Evening",
+      "weather": {},
+      "note": "The Prairie Lea game, charted play by play. Game jerseys translated to practice numbers."
+    },
+    {
       "id": "p0914",
       "date": "2026-09-14",
       "session": "Afternoon",
@@ -682,27 +719,6 @@ const BASELINE = {
       "session": "Evening",
       "weather": {},
       "note": "The Runge game, charted play by play the same way a practice is. Recorded in game jerseys and translated to practice numbers so every stat lands on the right boy. Maddie used full-field numbers all night and named the side of midfield on most plays, so the yardage here is real."
-    },
-    {
-      "id": "p0828g",
-      "date": "2026-08-28",
-      "session": "Evening",
-      "weather": {},
-      "note": "The Fredericksburg game, charted play by play. Game jerseys translated to practice numbers."
-    },
-    {
-      "id": "p0904g",
-      "date": "2026-09-04",
-      "session": "Evening",
-      "weather": {},
-      "note": "The Lutheran game, charted play by play. Game jerseys translated to practice numbers."
-    },
-    {
-      "id": "p0912g",
-      "date": "2026-09-12",
-      "session": "Evening",
-      "weather": {},
-      "note": "The Prairie Lea game, charted play by play. Game jerseys translated to practice numbers."
     },
     {
       "id": "p0922",
@@ -768,6 +784,13 @@ const BASELINE = {
       "note": "HOME game against the St Joseph's Eagles, and senior recognition night. Aiden Lee snapped the first three quarters; Mason Litt took over for the fourth — Maddie corrected herself mid-quarter and said 15 had been snapping since it started. Mickey McGuinness and Valor Menn were out injured but present."
     },
     {
+      "id": "p1016g",
+      "date": "2026-10-16",
+      "session": "Evening",
+      "weather": {},
+      "note": "AWAY at Waco Valor. Lost 44-0. Maddie was not able to record this one; the whole game comes from Coach Followell's GameFlow export, which gives every down, distance and yardage but names a player on only eight plays."
+    },
+    {
       "id": "p1023w",
       "date": "2026-10-23",
       "session": "Evening",
@@ -787,6 +810,20 @@ const BASELINE = {
       "session": "Evening",
       "weather": {},
       "note": "Straight into Pat-N-Go with no stretching. Major Howard back. Dom Knight snapping to Major on the right; Siwoo Ahn — wearing Mason Litt's 81 today — snapping to Valor Menn on the left, until a coach took over the snapping so Siwoo could go and kick, with Valor throwing — he is still out injured but able to quarterback a drill. Siwoo was replaced by a coach early so he could go and kick on his own."
+    },
+    {
+      "id": "p1030g",
+      "date": "2026-10-30",
+      "session": "Evening",
+      "weather": {},
+      "note": "AWAY at Bracken Christian. Lost 52-0, called on the 45-point rule at half time. No voice memo - the visitors' stand was too small and too loud, so Maddie typed the whole game by hand while standing, and says herself that plays will be missing. Mason Litt, Aiden Lee, Dom Knight and Cash Gilliand all took spells at snapper; Major Howard took every snap at quarterback."
+    },
+    {
+      "id": "p1107g",
+      "date": "2026-11-07",
+      "session": "Afternoon",
+      "weather": {},
+      "note": "AWAY at Baytown Christian, 4:00 PM kickoff. Won 54-8, called on the 45-point rule with 59 seconds left in the third. Six-man field numbers only. Maddie was the only person taking statistics and visibility was poor, so the field spots are rough and some plays are missing. Valor Menn played and scored, his first appearance back from injury."
     }
   ],
   "drills": [
@@ -1810,6 +1847,42 @@ const BASELINE = {
       "startedAt": "16:31",
       "endedAt": null,
       "note": "Five boys wore purple pennies and Maddie could only tell three of them apart, by a knee brace, grey shoes and SMA shorts. Her corrections afterwards resolve two of them: the knee brace was Cash Gilliand, the grey shoes were Marshall Mehrens, and the boy she kept calling Cash was in fact Jacob Becker. The SMA-shorts reps cannot be split — they are Landon Douglass, Mason Litt and Alex Houston in identical kit, so those reps are recorded as notes and credited to nobody. Valor was quarterbacking and took no reps of his own. Every 81 today is Siwoo Ahn, who had borrowed Mason's jersey. That also settles the earlier question: Mason took no reps under his own number, because he was one of the three in SMA shorts."
+    },
+    {
+      "id": "gm9",
+      "practiceId": "p1030g",
+      "name": "Bracken Christian - game",
+      "kind": "play",
+      "isGame": true,
+      "startedAt": null,
+      "endedAt": null,
+      "fieldLen": 80,
+      "noYards": true,
+      "note": "Six-man field numbers. Typed by hand from the sideline rather than recorded, so the down-and-distance calls are the reliable part and the field spots are not. Three places are marked where a play was missed."
+    },
+    {
+      "id": "gm10",
+      "practiceId": "p1016g",
+      "name": "Waco Valor - game",
+      "kind": "play",
+      "isGame": true,
+      "startedAt": null,
+      "endedAt": null,
+      "fieldLen": 80,
+      "noYards": true,
+      "note": "From Coach Followell's export rather than a recording. Down and distance are exact. Individual credit is absent except for eight tagged defensive plays."
+    },
+    {
+      "id": "gm11",
+      "practiceId": "p1107g",
+      "name": "Baytown Christian - game",
+      "kind": "play",
+      "isGame": true,
+      "startedAt": "16:00",
+      "endedAt": null,
+      "fieldLen": 80,
+      "noYards": true,
+      "note": "Six-man field numbers. Charted alone in poor visibility - down and distance was rarely called and the yard hashes are approximate, so no yardage is derived from this game."
     }
   ],
   "lines": [
@@ -16247,7 +16320,7 @@ const BASELINE = {
     {
       "id": "X059",
       "drillId": "gm3",
-      "raw": "Good tackle from 50 and 22. (Both of them, behind the line of scrimmage, for a loss of about two.)"
+      "raw": "Good tackle from 50 and 6. (Both of them, behind the line of scrimmage, for a loss of about two.)"
     },
     {
       "id": "X060",
@@ -16272,7 +16345,7 @@ const BASELINE = {
     {
       "id": "X064",
       "drillId": "gm3",
-      "raw": "*******22 intercepts at about the 40 and runs it to the 50. Bears ball."
+      "raw": "*******6 intercepts at about the 40 and runs it to the 50. Bears ball."
     },
     {
       "id": "X065",
@@ -16382,7 +16455,7 @@ const BASELINE = {
     {
       "id": "X086",
       "drillId": "gm3",
-      "raw": "81 snaps to 5, who passes to 22, who does not catch it — just off his fingertips."
+      "raw": "81 snaps to 5, who passes to 6, who does not catch it — just off his fingertips."
     },
     {
       "id": "X087",
@@ -16392,7 +16465,7 @@ const BASELINE = {
     {
       "id": "X088",
       "drillId": "gm3",
-      "raw": "81 snaps to 5, who runs with it and then passes to 22, who takes it to the 35 yard line on the left side of midfield for about 25 yards and a first down."
+      "raw": "81 snaps to 5, who runs with it and then passes to 6, who takes it to the 35 yard line on the left side of midfield for about 25 yards and a first down."
     },
     {
       "id": "X089",
@@ -16637,7 +16710,7 @@ const BASELINE = {
     {
       "id": "FB020",
       "drillId": "gm2",
-      "raw": "31 snaps to 5, who passes to 22, who takes it to the 48 yard hash before being tackled."
+      "raw": "31 snaps to 5, who passes to 6, who takes it to the 48 yard hash before being tackled."
     },
     {
       "id": "FB021",
@@ -16662,7 +16735,7 @@ const BASELINE = {
     {
       "id": "FB025",
       "drillId": "gm2",
-      "raw": "31 snaps to 5, who throws long to 22, who does not come near it."
+      "raw": "31 snaps to 5, who throws long to 6, who does not come near it."
     },
     {
       "id": "FB026",
@@ -17077,7 +17150,7 @@ const BASELINE = {
     {
       "id": "FB108",
       "drillId": "gm2",
-      "raw": "31 snaps to 5, who throws long to 22 in the end zone, but the pass does not land."
+      "raw": "31 snaps to 5, who throws long to 6 in the end zone, but the pass does not land."
     },
     {
       "id": "FB109",
@@ -17087,7 +17160,7 @@ const BASELINE = {
     {
       "id": "FB110",
       "drillId": "gm2",
-      "raw": "31 snaps to 5, who tries to pass to 22, but it lands on the ground."
+      "raw": "31 snaps to 5, who tries to pass to 6, but it lands on the ground."
     },
     {
       "id": "FB111",
@@ -24086,6 +24159,1711 @@ const BASELINE = {
       "id": "MM122",
       "drillId": "ac1",
       "raw": "*******End of the Pat-N-Go."
+    },
+    {
+      "id": "BC001",
+      "drillId": "gm9",
+      "raw": "*******Bears receiving. The Warriors kick off and the kick lands out of bounds."
+    },
+    {
+      "id": "BC002",
+      "drillId": "gm9",
+      "raw": "start 20"
+    },
+    {
+      "id": "BC003",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC004",
+      "drillId": "gm9",
+      "raw": "A pass intended for 6 is intercepted by a Warrior. (No snapper or passer was caught on this one.)"
+    },
+    {
+      "id": "BC005",
+      "drillId": "gm9",
+      "raw": "*******Warriors ball, 1st and 15 at the Bears 17."
+    },
+    {
+      "id": "BC006",
+      "drillId": "gm9",
+      "raw": "*******6 goes for the tackle but the Warriors score anyway."
+    },
+    {
+      "id": "BC007",
+      "drillId": "gm9",
+      "raw": "*******A false start on the Bears on the kick, and the kick is restarted."
+    },
+    {
+      "id": "BC008",
+      "drillId": "gm9",
+      "raw": "*******Kick good. Warriors 8, Bears 0, 9:47 left in the first."
+    },
+    {
+      "id": "BC009",
+      "drillId": "gm9",
+      "raw": "*******The Warriors kick off, the kick lands out of bounds, and there is a flag on the kick."
+    },
+    {
+      "id": "BC010",
+      "drillId": "gm9",
+      "raw": "start 30"
+    },
+    {
+      "id": "BC011",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC012",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, who passes to 6, for a gain of one."
+    },
+    {
+      "id": "BC013",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, whose pass to 6 is incomplete. (Thrown way too far for him.)"
+    },
+    {
+      "id": "BC014",
+      "drillId": "gm9",
+      "raw": "*******A play here was not caught - the Bears made a first down and the ball moved to the Warriors 39."
+    },
+    {
+      "id": "BC015",
+      "drillId": "gm9",
+      "raw": "start 39"
+    },
+    {
+      "id": "BC016",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC017",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, whose pass intended for 8 is incomplete. (Thrown too far again.)"
+    },
+    {
+      "id": "BC018",
+      "drillId": "gm9",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "BC019",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, who passes to 80, who makes the catch."
+    },
+    {
+      "id": "BC020",
+      "drillId": "gm9",
+      "raw": "3rd and 9"
+    },
+    {
+      "id": "BC021",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, whose pass intended for 31 is incomplete."
+    },
+    {
+      "id": "BC022",
+      "drillId": "gm9",
+      "raw": "4th and 9"
+    },
+    {
+      "id": "BC023",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, whose long pass to 80 is incomplete."
+    },
+    {
+      "id": "BC024",
+      "drillId": "gm9",
+      "raw": "*******Turnover on downs. Warriors ball."
+    },
+    {
+      "id": "BC025",
+      "drillId": "gm9",
+      "raw": "*******Holding against the Bears. (5B was trying to hold them back.)"
+    },
+    {
+      "id": "BC026",
+      "drillId": "gm9",
+      "raw": "Good tackle from 57."
+    },
+    {
+      "id": "BC027",
+      "drillId": "gm9",
+      "raw": "*******Warriors first down at the Bears 34."
+    },
+    {
+      "id": "BC028",
+      "drillId": "gm9",
+      "raw": "Good tackle from 31. (No gain on the play.)"
+    },
+    {
+      "id": "BC029",
+      "drillId": "gm9",
+      "raw": "*******Warriors 2nd and 6."
+    },
+    {
+      "id": "BC030",
+      "drillId": "gm9",
+      "raw": "Good tackle from 6."
+    },
+    {
+      "id": "BC031",
+      "drillId": "gm9",
+      "raw": "*******Warriors touchdown, twenty-three yards on one run."
+    },
+    {
+      "id": "BC032",
+      "drillId": "gm9",
+      "raw": "*******Kick good. Warriors 16, Bears 0, 5:19 left in the first."
+    },
+    {
+      "id": "BC033",
+      "drillId": "gm9",
+      "raw": "*******The ball starts on the Warriors 30. The kick is picked up by 6, who takes it to the 40."
+    },
+    {
+      "id": "BC034",
+      "drillId": "gm9",
+      "raw": "start 40"
+    },
+    {
+      "id": "BC035",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC036",
+      "drillId": "gm9",
+      "raw": "25A snaps to 5, who gains seven yards."
+    },
+    {
+      "id": "BC037",
+      "drillId": "gm9",
+      "raw": "*******A play here was not caught - the next call was third and four."
+    },
+    {
+      "id": "BC038",
+      "drillId": "gm9",
+      "raw": "3rd and 4"
+    },
+    {
+      "id": "BC039",
+      "drillId": "gm9",
+      "raw": "25A snaps to 5, whose pass is intercepted by a Warrior."
+    },
+    {
+      "id": "BC040",
+      "drillId": "gm9",
+      "raw": "*******Warriors ball, 1st and 15 at their own 14."
+    },
+    {
+      "id": "BC041",
+      "drillId": "gm9",
+      "raw": "*******A Warriors pass is incomplete. Warriors 2nd and 15."
+    },
+    {
+      "id": "BC042",
+      "drillId": "gm9",
+      "raw": "*******A Warriors pass is caught. Warriors 3rd and 3."
+    },
+    {
+      "id": "BC043",
+      "drillId": "gm9",
+      "raw": "Good tackle from 31 and 80. (Pushed him out of bounds; the play was then flagged for holding on the Warriors, making it third and eight.)"
+    },
+    {
+      "id": "BC044",
+      "drillId": "gm9",
+      "raw": "*******Warriors 1st and 15 at their own 29."
+    },
+    {
+      "id": "BC045",
+      "drillId": "gm9",
+      "raw": "Good tackle from 13. (Pushed him out of bounds at the Bears 20.)"
+    },
+    {
+      "id": "BC046",
+      "drillId": "gm9",
+      "raw": "*******Warriors 1st and goal at the 5."
+    },
+    {
+      "id": "BC047",
+      "drillId": "gm9",
+      "raw": "Good tackle from 8 and 19. (Pushed him out of bounds.)"
+    },
+    {
+      "id": "BC048",
+      "drillId": "gm9",
+      "raw": "*******Warriors touchdown."
+    },
+    {
+      "id": "BC049",
+      "drillId": "gm9",
+      "raw": "*******A false start on the Warriors on the extra point, five yards, and the kick is then blocked by 8. Warriors 22, Bears 0, 1:40 left in the first."
+    },
+    {
+      "id": "BC050",
+      "drillId": "gm9",
+      "raw": "*******The kick goes out of bounds at the Bears 13 and is flagged against the Warriors. Bears first and fifteen at their own 23."
+    },
+    {
+      "id": "BC051",
+      "drillId": "gm9",
+      "raw": "start 23"
+    },
+    {
+      "id": "BC052",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC053",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, whose pass is knocked out of the air by a Warrior and falls incomplete."
+    },
+    {
+      "id": "BC054",
+      "drillId": "gm9",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "BC055",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, whose pass to 80 is incomplete."
+    },
+    {
+      "id": "BC056",
+      "drillId": "gm9",
+      "raw": "3rd and 15"
+    },
+    {
+      "id": "BC057",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, who is sacked for a loss of seven."
+    },
+    {
+      "id": "BC058",
+      "drillId": "gm9",
+      "raw": "4th and 22"
+    },
+    {
+      "id": "BC059",
+      "drillId": "gm9",
+      "raw": "start 12"
+    },
+    {
+      "id": "BC060",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, who passes to 6, who is tackled."
+    },
+    {
+      "id": "BC061",
+      "drillId": "gm9",
+      "raw": "*******Turnover on downs. Warriors ball, 1st and 15 at the Bears 18."
+    },
+    {
+      "id": "BC062",
+      "drillId": "gm9",
+      "raw": "Good tackle from 31. (Pushed him out of bounds.)"
+    },
+    {
+      "id": "BC063",
+      "drillId": "gm9",
+      "raw": "*******Warriors 2nd and 5 at the Bears 9."
+    },
+    {
+      "id": "BC064",
+      "drillId": "gm9",
+      "raw": "*******Warriors touchdown."
+    },
+    {
+      "id": "BC065",
+      "drillId": "gm9",
+      "raw": "*******The kick is blocked. Warriors 28, Bears 0, 0:13 left in the first."
+    },
+    {
+      "id": "BC066",
+      "drillId": "gm9",
+      "raw": "*******The kick lands in the end zone. Bears first and fifteen at their own 20."
+    },
+    {
+      "id": "BC067",
+      "drillId": "gm9",
+      "raw": "start 20"
+    },
+    {
+      "id": "BC068",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC069",
+      "drillId": "gm9",
+      "raw": "81 snaps to 5, whose pass is intercepted."
+    },
+    {
+      "id": "BCX01",
+      "drillId": "gm9",
+      "raw": "*******The interception is returned for a Warriors touchdown."
+    },
+    {
+      "id": "BC070",
+      "drillId": "gm9",
+      "raw": "*******Kick good. Warriors 36, Bears 0, 0:01 left in the first."
+    },
+    {
+      "id": "BC071",
+      "drillId": "gm9",
+      "raw": "*******The kick is recovered by the Warriors. End of the first quarter."
+    },
+    {
+      "id": "BC072",
+      "drillId": "gm9",
+      "raw": "*******Warriors 1st and 15 at the Bears 22."
+    },
+    {
+      "id": "BC073",
+      "drillId": "gm9",
+      "raw": "*******A Warriors pass is incomplete. Warriors 2nd and 15."
+    },
+    {
+      "id": "BC074",
+      "drillId": "gm9",
+      "raw": "*******Pushed out of bounds. Warriors 3rd and 6."
+    },
+    {
+      "id": "BC075",
+      "drillId": "gm9",
+      "raw": "*******A Warriors pass is incomplete. Warriors 4th and 6."
+    },
+    {
+      "id": "BC076",
+      "drillId": "gm9",
+      "raw": "Good tackle from 57."
+    },
+    {
+      "id": "BC077",
+      "drillId": "gm9",
+      "raw": "*******A Warriors fumble, recovered by the Bears at the Bears 1. Bears first and fifteen."
+    },
+    {
+      "id": "BC078",
+      "drillId": "gm9",
+      "raw": "*******A false start called against the Warriors, and the Bears take first and ten from their own 6."
+    },
+    {
+      "id": "BC079",
+      "drillId": "gm9",
+      "raw": "start 6"
+    },
+    {
+      "id": "BC080",
+      "drillId": "gm9",
+      "raw": "1st and 10"
+    },
+    {
+      "id": "BC081",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, who passes to 4, for a gain of eight."
+    },
+    {
+      "id": "BCX02",
+      "drillId": "gm9",
+      "raw": "*******Maddie recorded that as enough for a Bears first down."
+    },
+    {
+      "id": "BC082",
+      "drillId": "gm9",
+      "raw": "*******The ball is given as the Bears 25."
+    },
+    {
+      "id": "BC083",
+      "drillId": "gm9",
+      "raw": "start 25"
+    },
+    {
+      "id": "BC084",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC085",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, who passes to 45, who makes the catch."
+    },
+    {
+      "id": "BC086",
+      "drillId": "gm9",
+      "raw": "2nd and 16"
+    },
+    {
+      "id": "BC087",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, whose pass is incomplete."
+    },
+    {
+      "id": "BC088",
+      "drillId": "gm9",
+      "raw": "3rd and 16"
+    },
+    {
+      "id": "BC089",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, who passes to 45, who makes the catch."
+    },
+    {
+      "id": "BC090",
+      "drillId": "gm9",
+      "raw": "4th and 20"
+    },
+    {
+      "id": "BC091",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, who passes to 6, for a gain of seven."
+    },
+    {
+      "id": "BC092",
+      "drillId": "gm9",
+      "raw": "*******Turnover on downs. Warriors ball, 1st and 15 at the Bears 28."
+    },
+    {
+      "id": "BC093",
+      "drillId": "gm9",
+      "raw": "*******Warriors touchdown."
+    },
+    {
+      "id": "BC094",
+      "drillId": "gm9",
+      "raw": "*******Kick good. Warriors 44, Bears 0, 5:37 left in the half."
+    },
+    {
+      "id": "BC095",
+      "drillId": "gm9",
+      "raw": "*******The kick is picked up by 6, who takes it to the Bears 12."
+    },
+    {
+      "id": "BC096",
+      "drillId": "gm9",
+      "raw": "start 12"
+    },
+    {
+      "id": "BC097",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC098",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, who passes to 4, for a gain of seven."
+    },
+    {
+      "id": "BC099",
+      "drillId": "gm9",
+      "raw": "2nd and 8"
+    },
+    {
+      "id": "BC100",
+      "drillId": "gm9",
+      "raw": "*******A bad snap from 75, recovered."
+    },
+    {
+      "id": "BC101",
+      "drillId": "gm9",
+      "raw": "3rd and 9"
+    },
+    {
+      "id": "BC102",
+      "drillId": "gm9",
+      "raw": "75 fumbles and the ball is picked up by a Warrior."
+    },
+    {
+      "id": "BCX03",
+      "drillId": "gm9",
+      "raw": "*******The Warriors return it for a touchdown."
+    },
+    {
+      "id": "BC103",
+      "drillId": "gm9",
+      "raw": "*******Kick good. Warriors 52, Bears 0, 3:44 left in the half."
+    },
+    {
+      "id": "BC104",
+      "drillId": "gm9",
+      "raw": "*******The kick goes into the end zone. Bears first and fifteen at their own 20."
+    },
+    {
+      "id": "BC105",
+      "drillId": "gm9",
+      "raw": "start 20"
+    },
+    {
+      "id": "BC106",
+      "drillId": "gm9",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BC107",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, who passes to 45, who makes the catch."
+    },
+    {
+      "id": "BC108",
+      "drillId": "gm9",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "BC109",
+      "drillId": "gm9",
+      "raw": "75 snaps to 5, who passes to 45, who makes the catch."
+    },
+    {
+      "id": "BC110",
+      "drillId": "gm9",
+      "raw": "3rd and 15"
+    },
+    {
+      "id": "BC111",
+      "drillId": "gm9",
+      "raw": "*******Two-minute timeout. On the field: 81, 57, 6, 4, 25A, 13, 5 and 45. (Maddie was proud of them.)"
+    },
+    {
+      "id": "BC112",
+      "drillId": "gm9",
+      "raw": "57 snaps to 5, who passes to 4, who makes the catch."
+    },
+    {
+      "id": "BC113",
+      "drillId": "gm9",
+      "raw": "4th and 13"
+    },
+    {
+      "id": "BC114",
+      "drillId": "gm9",
+      "raw": "start 22"
+    },
+    {
+      "id": "BC115",
+      "drillId": "gm9",
+      "raw": "*******Bears timeout."
+    },
+    {
+      "id": "BC116",
+      "drillId": "gm9",
+      "raw": "57 snaps to 41, who tries to punt and fumbles it."
+    },
+    {
+      "id": "BCX04",
+      "drillId": "gm9",
+      "raw": "*******Warriors ball, first and fifteen at the Bears 22."
+    },
+    {
+      "id": "BC117",
+      "drillId": "gm9",
+      "raw": "*******Called on the 45-point rule at the half. Warriors 52, Bears 0."
+    },
+    {
+      "id": "WV001",
+      "drillId": "gm10",
+      "raw": "*******Charted from Coach Followell's GameFlow export, not from a recording. The log gives the down, the distance and the yards on every play but names a player on only eight of them, so the plays below carry no individual credit."
+    },
+    {
+      "id": "WV002",
+      "drillId": "gm10",
+      "raw": "*******Valor kickoff, a gain of five — kick out of bounds."
+    },
+    {
+      "id": "WV003",
+      "drillId": "gm10",
+      "raw": "*******Valor pass, incomplete."
+    },
+    {
+      "id": "WV004",
+      "drillId": "gm10",
+      "raw": "Good tackle from 5B. (Forced the incompletion on the Valor play.)"
+    },
+    {
+      "id": "WV005",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of fourteen."
+    },
+    {
+      "id": "WV006",
+      "drillId": "gm10",
+      "raw": "Good tackle from 19. (Assisted on the Valor play.)"
+    },
+    {
+      "id": "WV007",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of 43 — touchdown."
+    },
+    {
+      "id": "WV008",
+      "drillId": "gm10",
+      "raw": "*******Valor 2-pointkick, pat no good."
+    },
+    {
+      "id": "WV009",
+      "drillId": "gm10",
+      "raw": "*******Bears kickoff: normal."
+    },
+    {
+      "id": "WV010",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV011",
+      "drillId": "gm10",
+      "raw": "The Bears run right for a gain of two."
+    },
+    {
+      "id": "WV012",
+      "drillId": "gm10",
+      "raw": "2nd and 13"
+    },
+    {
+      "id": "WV013",
+      "drillId": "gm10",
+      "raw": "The Bears run right for a gain of six."
+    },
+    {
+      "id": "WV014",
+      "drillId": "gm10",
+      "raw": "3rd and 7"
+    },
+    {
+      "id": "WV015",
+      "drillId": "gm10",
+      "raw": "The Bears run right for a gain of seven."
+    },
+    {
+      "id": "WV016",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV017",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a gain of three."
+    },
+    {
+      "id": "WV018",
+      "drillId": "gm10",
+      "raw": "2nd and 12"
+    },
+    {
+      "id": "WV019",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a gain of seven."
+    },
+    {
+      "id": "WV020",
+      "drillId": "gm10",
+      "raw": "3rd and 5"
+    },
+    {
+      "id": "WV021",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a gain of three."
+    },
+    {
+      "id": "WV022",
+      "drillId": "gm10",
+      "raw": "4th and 2"
+    },
+    {
+      "id": "WV023",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a gain of two."
+    },
+    {
+      "id": "WV024",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV025",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for no gain."
+    },
+    {
+      "id": "WV026",
+      "drillId": "gm10",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "WV027",
+      "drillId": "gm10",
+      "raw": "The Bears pass middle for a gain of five."
+    },
+    {
+      "id": "WV028",
+      "drillId": "gm10",
+      "raw": "*******Bears penalty: delay of game, -5 yards."
+    },
+    {
+      "id": "WV029",
+      "drillId": "gm10",
+      "raw": "3rd and 15"
+    },
+    {
+      "id": "WV030",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a gain of eleven."
+    },
+    {
+      "id": "WV031",
+      "drillId": "gm10",
+      "raw": "4th and 4"
+    },
+    {
+      "id": "WV032",
+      "drillId": "gm10",
+      "raw": "The Bears pass middle for a gain of sixteen."
+    },
+    {
+      "id": "WV033",
+      "drillId": "gm10",
+      "raw": "1st and 1"
+    },
+    {
+      "id": "WV034",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for no gain."
+    },
+    {
+      "id": "WV035",
+      "drillId": "gm10",
+      "raw": "2nd and 1"
+    },
+    {
+      "id": "WV036",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for no gain."
+    },
+    {
+      "id": "WV037",
+      "drillId": "gm10",
+      "raw": "3rd and 1"
+    },
+    {
+      "id": "WV038",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a loss of one."
+    },
+    {
+      "id": "WV039",
+      "drillId": "gm10",
+      "raw": "4th and 2"
+    },
+    {
+      "id": "WV040",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for one. Turnover on downs."
+    },
+    {
+      "id": "WV041",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of 79 — touchdown."
+    },
+    {
+      "id": "WV042",
+      "drillId": "gm10",
+      "raw": "Good tackle from 31. (In on it on the Valor play.)"
+    },
+    {
+      "id": "WV043",
+      "drillId": "gm10",
+      "raw": "*******Valor 2-pointkick, pat good."
+    },
+    {
+      "id": "WV044",
+      "drillId": "gm10",
+      "raw": "*******Bears kickoff: normal."
+    },
+    {
+      "id": "WV045",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV046",
+      "drillId": "gm10",
+      "raw": "The Bears run left for a gain of thirteen."
+    },
+    {
+      "id": "WV047",
+      "drillId": "gm10",
+      "raw": "2nd and 2"
+    },
+    {
+      "id": "WV048",
+      "drillId": "gm10",
+      "raw": "The Bears pass middle for a gain of six."
+    },
+    {
+      "id": "WV049",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV050",
+      "drillId": "gm10",
+      "raw": "The Bears throw deep, incomplete."
+    },
+    {
+      "id": "WV051",
+      "drillId": "gm10",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "WV052",
+      "drillId": "gm10",
+      "raw": "The Bears throw middle and it is intercepted."
+    },
+    {
+      "id": "WV053",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of 39 — touchdown."
+    },
+    {
+      "id": "WV054",
+      "drillId": "gm10",
+      "raw": "*******Valor 2-pointkick, pat good."
+    },
+    {
+      "id": "WV055",
+      "drillId": "gm10",
+      "raw": "*******Bears kickoff: normal."
+    },
+    {
+      "id": "WV056",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV057",
+      "drillId": "gm10",
+      "raw": "The Bears run left for a gain of one."
+    },
+    {
+      "id": "WV058",
+      "drillId": "gm10",
+      "raw": "2nd and 14"
+    },
+    {
+      "id": "WV059",
+      "drillId": "gm10",
+      "raw": "The Bears throw middle, incomplete."
+    },
+    {
+      "id": "WV060",
+      "drillId": "gm10",
+      "raw": "3rd and 14"
+    },
+    {
+      "id": "WV061",
+      "drillId": "gm10",
+      "raw": "The Bears throw right, incomplete."
+    },
+    {
+      "id": "WV062",
+      "drillId": "gm10",
+      "raw": "4th and 14"
+    },
+    {
+      "id": "WV063",
+      "drillId": "gm10",
+      "raw": "The Bears pass right for no gain. Turnover on downs."
+    },
+    {
+      "id": "WV064",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of ten."
+    },
+    {
+      "id": "WV065",
+      "drillId": "gm10",
+      "raw": "Good tackle from 80. (A solo stop on the Valor play.)"
+    },
+    {
+      "id": "WV066",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of five — first down."
+    },
+    {
+      "id": "WV067",
+      "drillId": "gm10",
+      "raw": "*******Valor pass, incomplete."
+    },
+    {
+      "id": "WV068",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of two."
+    },
+    {
+      "id": "WV069",
+      "drillId": "gm10",
+      "raw": "Good tackle from 19. (Assisted on the Valor play.)"
+    },
+    {
+      "id": "WV070",
+      "drillId": "gm10",
+      "raw": "Good tackle from 8. (Assisted on the Valor play.)"
+    },
+    {
+      "id": "WV071",
+      "drillId": "gm10",
+      "raw": "*******Valor pass, incomplete."
+    },
+    {
+      "id": "WV072",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of four — touchdown."
+    },
+    {
+      "id": "WV073",
+      "drillId": "gm10",
+      "raw": "*******Valor 2-pointkick, pat good."
+    },
+    {
+      "id": "WV074",
+      "drillId": "gm10",
+      "raw": "*******Bears kickoff: normal."
+    },
+    {
+      "id": "WV075",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV076",
+      "drillId": "gm10",
+      "raw": "The Bears pass right for a gain of two."
+    },
+    {
+      "id": "WV077",
+      "drillId": "gm10",
+      "raw": "2nd and 13"
+    },
+    {
+      "id": "WV078",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a gain of twelve."
+    },
+    {
+      "id": "WV079",
+      "drillId": "gm10",
+      "raw": "3rd and 1"
+    },
+    {
+      "id": "WV080",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for a gain of five."
+    },
+    {
+      "id": "WV081",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV082",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for no gain."
+    },
+    {
+      "id": "WV083",
+      "drillId": "gm10",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "WV084",
+      "drillId": "gm10",
+      "raw": "The Bears throw left, incomplete."
+    },
+    {
+      "id": "WV085",
+      "drillId": "gm10",
+      "raw": "3rd and 15"
+    },
+    {
+      "id": "WV086",
+      "drillId": "gm10",
+      "raw": "The Bears run right for a gain of one."
+    },
+    {
+      "id": "WV087",
+      "drillId": "gm10",
+      "raw": "4th and 14"
+    },
+    {
+      "id": "WV088",
+      "drillId": "gm10",
+      "raw": "The Bears pass right for no gain. Turnover on downs."
+    },
+    {
+      "id": "WV089",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of 47 — touchdown."
+    },
+    {
+      "id": "WV090",
+      "drillId": "gm10",
+      "raw": "Good tackle from 4. (In on it on the Valor play.)"
+    },
+    {
+      "id": "WV091",
+      "drillId": "gm10",
+      "raw": "*******Valor 1-point try, pat no good."
+    },
+    {
+      "id": "WV092",
+      "drillId": "gm10",
+      "raw": "*******Bears kickoff: normal."
+    },
+    {
+      "id": "WV093",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV094",
+      "drillId": "gm10",
+      "raw": "The Bears run left for a gain of eight."
+    },
+    {
+      "id": "WV095",
+      "drillId": "gm10",
+      "raw": "2nd and 7"
+    },
+    {
+      "id": "WV096",
+      "drillId": "gm10",
+      "raw": "The Bears throw right and it is intercepted."
+    },
+    {
+      "id": "WV097",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of five — touchdown."
+    },
+    {
+      "id": "WV098",
+      "drillId": "gm10",
+      "raw": "*******Valor 2-pointkick, pat good."
+    },
+    {
+      "id": "WV099",
+      "drillId": "gm10",
+      "raw": "*******Bears kickoff: normal."
+    },
+    {
+      "id": "WV100",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV101",
+      "drillId": "gm10",
+      "raw": "The Bears run left for a gain of seven."
+    },
+    {
+      "id": "WV102",
+      "drillId": "gm10",
+      "raw": "*******Bears penalty: personal foul, -15 yards."
+    },
+    {
+      "id": "WV103",
+      "drillId": "gm10",
+      "raw": "*******Bears penalty: holding, 5 yards."
+    },
+    {
+      "id": "WV104",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV105",
+      "drillId": "gm10",
+      "raw": "The Bears pass middle for a gain of seven."
+    },
+    {
+      "id": "WV106",
+      "drillId": "gm10",
+      "raw": "2nd and 8"
+    },
+    {
+      "id": "WV107",
+      "drillId": "gm10",
+      "raw": "The Bears throw left, incomplete."
+    },
+    {
+      "id": "WV108",
+      "drillId": "gm10",
+      "raw": "*******Bears penalty: false start, -5 yards."
+    },
+    {
+      "id": "WV109",
+      "drillId": "gm10",
+      "raw": "3rd and 13"
+    },
+    {
+      "id": "WV110",
+      "drillId": "gm10",
+      "raw": "The Bears throw middle, incomplete."
+    },
+    {
+      "id": "WV111",
+      "drillId": "gm10",
+      "raw": "4th and 13"
+    },
+    {
+      "id": "WV112",
+      "drillId": "gm10",
+      "raw": "The Bears pass middle for no gain. Turnover on downs."
+    },
+    {
+      "id": "WV113",
+      "drillId": "gm10",
+      "raw": "*******Valor pass, incomplete."
+    },
+    {
+      "id": "WV114",
+      "drillId": "gm10",
+      "raw": "Good tackle from 23. (Broke the pass up on the Valor play.)"
+    },
+    {
+      "id": "WV115",
+      "drillId": "gm10",
+      "raw": "*******Valor pass, incomplete."
+    },
+    {
+      "id": "WV116",
+      "drillId": "gm10",
+      "raw": "*******Bears kickoff: normal."
+    },
+    {
+      "id": "WV117",
+      "drillId": "gm10",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "WV118",
+      "drillId": "gm10",
+      "raw": "The Bears run middle for no gain."
+    },
+    {
+      "id": "WV119",
+      "drillId": "gm10",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "WV120",
+      "drillId": "gm10",
+      "raw": "The Bears throw middle and it is intercepted."
+    },
+    {
+      "id": "WV121",
+      "drillId": "gm10",
+      "raw": "*******Valor run, a gain of four."
+    },
+    {
+      "id": "WV122",
+      "drillId": "gm10",
+      "raw": "Good tackle from 19. (Assisted on the Valor play.)"
+    },
+    {
+      "id": "WV123",
+      "drillId": "gm10",
+      "raw": "Good tackle from 13. (Assisted on the Valor play.)"
+    },
+    {
+      "id": "BY001",
+      "drillId": "gm11",
+      "raw": "*******Bears receiving. Baytown kick off and 25A is snapping."
+    },
+    {
+      "id": "BY002",
+      "drillId": "gm11",
+      "raw": "start 20"
+    },
+    {
+      "id": "BY003",
+      "drillId": "gm11",
+      "raw": "1st and 15"
+    },
+    {
+      "id": "BY004",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes to 12, who runs it in for a Bears touchdown."
+    },
+    {
+      "id": "BY005",
+      "drillId": "gm11",
+      "raw": "*******6 cannot tee the ball up for Siwoo, so the Bears try to run the extra point in and are blocked. Bears 6, Bulldogs 0, 9:49 left in the first."
+    },
+    {
+      "id": "BY006",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off out of bounds, with a flag on the play. The kick is retaken."
+    },
+    {
+      "id": "BY007",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off out of bounds again, and again there is a flag."
+    },
+    {
+      "id": "BY008",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off into the end zone. The Bulldogs start at their own 20."
+    },
+    {
+      "id": "BY009",
+      "drillId": "gm11",
+      "raw": "*******A play here was not caught - the scoreboard moves from 6 to 22, which is two touchdowns with the kicks, and only one of them is charted below."
+    },
+    {
+      "id": "BY010",
+      "drillId": "gm11",
+      "raw": "*******Bulldogs ball. The Bears push them back. Bulldogs 2nd and 15."
+    },
+    {
+      "id": "BY011",
+      "drillId": "gm11",
+      "raw": "Good tackle from 13. (Wrestled him to the ground at about the 24 after a gain of around four.)"
+    },
+    {
+      "id": "BY012",
+      "drillId": "gm11",
+      "raw": "Good tackle from 5B. (Took the ball back to about the 16.)"
+    },
+    {
+      "id": "BY013",
+      "drillId": "gm11",
+      "raw": "*******Bulldogs 4th and 19. They punt and it bounces out of bounds. Bears ball."
+    },
+    {
+      "id": "BY014",
+      "drillId": "gm11",
+      "raw": "start 39"
+    },
+    {
+      "id": "BY015",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes to 6, who takes it to about the 30 for a gain of around nine."
+    },
+    {
+      "id": "BY016",
+      "drillId": "gm11",
+      "raw": "*******Timeout. End of the first quarter."
+    },
+    {
+      "id": "BY017",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes to 6, who runs past the marker for a Bears first down."
+    },
+    {
+      "id": "BY018",
+      "drillId": "gm11",
+      "raw": "start 22"
+    },
+    {
+      "id": "BY019",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes to 31, who takes it to about the 18."
+    },
+    {
+      "id": "BY020",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes to 6, who takes it to about the 16."
+    },
+    {
+      "id": "BY021",
+      "drillId": "gm11",
+      "raw": "25A snaps to 8, who passes to 5, who passes to 13, who makes a Bears touchdown."
+    },
+    {
+      "id": "BY022",
+      "drillId": "gm11",
+      "raw": "*******Siwoo's kick is good. Bears 22, Bulldogs 0, 8:02 left in the half."
+    },
+    {
+      "id": "BY023",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off from the 30. The Bulldogs get a hand to it, lose it and recover it. Touchback."
+    },
+    {
+      "id": "BY024",
+      "drillId": "gm11",
+      "raw": "Good tackle from 13. (Stopped him at about the 21.) Bulldogs 2nd and 14."
+    },
+    {
+      "id": "BY025",
+      "drillId": "gm11",
+      "raw": "Good tackle from 57 and 5B. (Both of them, at about the 29.)"
+    },
+    {
+      "id": "BY026",
+      "drillId": "gm11",
+      "raw": "Good tackle from 19, 31 and 13. (The three of them pushed the ball carrier off the field.)"
+    },
+    {
+      "id": "BY027",
+      "drillId": "gm11",
+      "raw": "Good tackle from 5B. (Pushed the ball back on fourth down.)"
+    },
+    {
+      "id": "BY028",
+      "drillId": "gm11",
+      "raw": "*******Turnover on downs to the Bears. An injury to a Bulldogs player. Bears first down at about the 36, and 81 is snapping."
+    },
+    {
+      "id": "BY029",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, who passes to 12, who runs before being tackled."
+    },
+    {
+      "id": "BY030",
+      "drillId": "gm11",
+      "raw": "*******A flag on the play. The down is replayed from further back, at the 30."
+    },
+    {
+      "id": "BY031",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, whose pass to 6 is incomplete."
+    },
+    {
+      "id": "BY032",
+      "drillId": "gm11",
+      "raw": "3rd and 15"
+    },
+    {
+      "id": "BY033",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, who passes to 6, who makes a big gain to about the 27. (5 did well to take that one, and Maddie called the catch rather impressive.)"
+    },
+    {
+      "id": "BY034",
+      "drillId": "gm11",
+      "raw": "*******81's snap goes to ground and the Bears recover it. 81 takes it to about the 13."
+    },
+    {
+      "id": "BY035",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, who passes to 12, who runs it in for a Bears touchdown. (A commentator: that man moves like a freight train.)"
+    },
+    {
+      "id": "BY036",
+      "drillId": "gm11",
+      "raw": "*******Siwoo's kick is blocked, then retaken and good. Bears 30, Bulldogs 0, 3:13 left in the half."
+    },
+    {
+      "id": "BY037",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off from the 30. A short one, and the Bears bring him down. Bulldogs ball at about their 28."
+    },
+    {
+      "id": "BY038",
+      "drillId": "gm11",
+      "raw": "Good tackle from 6. (At about the 37.)"
+    },
+    {
+      "id": "BY039",
+      "drillId": "gm11",
+      "raw": "Good tackle from 8 and 57. (At about the 30, for a loss.)"
+    },
+    {
+      "id": "BY040",
+      "drillId": "gm11",
+      "raw": "*******An injury to a Bulldogs player, and a timeout."
+    },
+    {
+      "id": "BY041",
+      "drillId": "gm11",
+      "raw": "*******A Bulldogs pass is incomplete. Their ball at about the 15."
+    },
+    {
+      "id": "BY042",
+      "drillId": "gm11",
+      "raw": "*******Timeout."
+    },
+    {
+      "id": "BY043",
+      "drillId": "gm11",
+      "raw": "Good tackle from 8 and 57. (Blocked him as the Bulldogs tried to move forward.)"
+    },
+    {
+      "id": "BY044",
+      "drillId": "gm11",
+      "raw": "*******Bears ball at about the 15."
+    },
+    {
+      "id": "BY045",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, whose pass intended for 6 is intercepted by a Bulldog."
+    },
+    {
+      "id": "BY046",
+      "drillId": "gm11",
+      "raw": "*******Bulldogs ball at about their own 1."
+    },
+    {
+      "id": "BY047",
+      "drillId": "gm11",
+      "raw": "Good tackle from 13."
+    },
+    {
+      "id": "BY048",
+      "drillId": "gm11",
+      "raw": "*******Two-minute timeout. A false start on the Bulldogs."
+    },
+    {
+      "id": "BY049",
+      "drillId": "gm11",
+      "raw": "*******The Bulldogs make a big gain for a first down. Another injury to a Bulldogs player. Their ball at about the 28."
+    },
+    {
+      "id": "BY050",
+      "drillId": "gm11",
+      "raw": "*******A Bulldogs pass is incomplete."
+    },
+    {
+      "id": "BY051",
+      "drillId": "gm11",
+      "raw": "*******Another Bulldogs pass is incomplete."
+    },
+    {
+      "id": "BY052",
+      "drillId": "gm11",
+      "raw": "Good tackle from 5B. (Pushed him out of bounds after a long gain, at about the 36.)"
+    },
+    {
+      "id": "BY053",
+      "drillId": "gm11",
+      "raw": "*******A Bulldogs pass is incomplete."
+    },
+    {
+      "id": "BY054",
+      "drillId": "gm11",
+      "raw": "Good tackle from 13. (A beautiful one, at about the 36.)"
+    },
+    {
+      "id": "BY055",
+      "drillId": "gm11",
+      "raw": "Good block from 57. (Knocked the pass down - Maddie first called it an interception and then corrected herself.)"
+    },
+    {
+      "id": "BY056",
+      "drillId": "gm11",
+      "raw": "*******Turnover on downs. Bears first down at about the 35, with around forty seconds left in the half."
+    },
+    {
+      "id": "BY057",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, whose long pass to 40 is incomplete."
+    },
+    {
+      "id": "BY058",
+      "drillId": "gm11",
+      "raw": "2nd and 15"
+    },
+    {
+      "id": "BY059",
+      "drillId": "gm11",
+      "raw": "81 snaps to 12, who passes to 5, who runs before being pushed out of bounds at about the 20. Two flags on the play, one of them on 12 for a push."
+    },
+    {
+      "id": "BY060",
+      "drillId": "gm11",
+      "raw": "3rd and 15"
+    },
+    {
+      "id": "BY061",
+      "drillId": "gm11",
+      "raw": "start 22"
+    },
+    {
+      "id": "BY062",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes to 12, who takes it to about the 16."
+    },
+    {
+      "id": "BY063",
+      "drillId": "gm11",
+      "raw": "*******End of the first half."
+    },
+    {
+      "id": "BY064",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off from the 30 to start the second half. The Bulldogs return it, with 23 in on the stop."
+    },
+    {
+      "id": "BY065",
+      "drillId": "gm11",
+      "raw": "*******Bulldogs ball at about their own 27."
+    },
+    {
+      "id": "BY066",
+      "drillId": "gm11",
+      "raw": "*******A Bulldogs pass is incomplete."
+    },
+    {
+      "id": "BY067",
+      "drillId": "gm11",
+      "raw": "*******The Bears bring him down just short of the 30. Maddie could not tell who - several of them were in on it."
+    },
+    {
+      "id": "BY068",
+      "drillId": "gm11",
+      "raw": "Good tackle from 5B and 31. (On third down, at about the 27.)"
+    },
+    {
+      "id": "BY069",
+      "drillId": "gm11",
+      "raw": "Good tackle from 13. (At about the 34.)"
+    },
+    {
+      "id": "BY070",
+      "drillId": "gm11",
+      "raw": "*******Turnover on downs. Bears ball at about the 34."
+    },
+    {
+      "id": "BY071",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, who passes to 80, who catches it and takes it to about the 21."
+    },
+    {
+      "id": "BY072",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, who passes to 6, who catches it at the 15 for a Bears first down. First and goal."
+    },
+    {
+      "id": "BY073",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, who hands off to 12; the ball comes loose on the line."
+    },
+    {
+      "id": "BYX01",
+      "drillId": "gm11",
+      "raw": "6 recovers it in the end zone for a Bears touchdown."
+    },
+    {
+      "id": "BY074",
+      "drillId": "gm11",
+      "raw": "*******Siwoo's kick is good. Bears 38, Bulldogs 0, 5:06 left in the third."
+    },
+    {
+      "id": "BY075",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off from the 30. Bulldogs ball at about their 38."
+    },
+    {
+      "id": "BY076",
+      "drillId": "gm11",
+      "raw": "*******A Bulldogs touchdown, and an injury on the play. They convert the two-point kick, with a flag on it. Bears 38, Bulldogs 8, 4:46 left in the third."
+    },
+    {
+      "id": "BY077",
+      "drillId": "gm11",
+      "raw": "*******The Bulldogs kick off from their 25. The Bears pick it up and return it to about the 31."
+    },
+    {
+      "id": "BY078",
+      "drillId": "gm11",
+      "raw": "start 31"
+    },
+    {
+      "id": "BY079",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes back to 25A, who is pushed out of bounds a yard or two short of the goal line. Bears first down."
+    },
+    {
+      "id": "BY080",
+      "drillId": "gm11",
+      "raw": "25A snaps to 5, who passes to 12, who runs it in for a Bears touchdown."
+    },
+    {
+      "id": "BY081",
+      "drillId": "gm11",
+      "raw": "*******Siwoo's kick is good. Bears 46, Bulldogs 8, 4:30 left in the third."
+    },
+    {
+      "id": "BY082",
+      "drillId": "gm11",
+      "raw": "*******Siwoo kicks off from the 30 and the Bulldogs recover."
+    },
+    {
+      "id": "BY083",
+      "drillId": "gm11",
+      "raw": "*******Bulldogs ball at about their 22."
+    },
+    {
+      "id": "BY084",
+      "drillId": "gm11",
+      "raw": "Good tackle from 13. (Forced the incompletion.)"
+    },
+    {
+      "id": "BY085",
+      "drillId": "gm11",
+      "raw": "Good tackle from 80."
+    },
+    {
+      "id": "BY086",
+      "drillId": "gm11",
+      "raw": "*******Two more injuries to Bulldogs players."
+    },
+    {
+      "id": "BY087",
+      "drillId": "gm11",
+      "raw": "Good tackle from 13 and 57. (Pushed him out of bounds at about the 35.)"
+    },
+    {
+      "id": "BY088",
+      "drillId": "gm11",
+      "raw": "*******The Bulldogs make a first down at about the 40. The Bears get on a loose ball and run with it. Play continues at about the 27."
+    },
+    {
+      "id": "BY089",
+      "drillId": "gm11",
+      "raw": "*******A Bulldogs pass is incomplete."
+    },
+    {
+      "id": "BY090",
+      "drillId": "gm11",
+      "raw": "Good tackle from 40. (After a good Bulldogs catch, at about the 39.)"
+    },
+    {
+      "id": "BY091",
+      "drillId": "gm11",
+      "raw": "*******Fourth down for the Bulldogs at about the 36."
+    },
+    {
+      "id": "BY092",
+      "drillId": "gm11",
+      "raw": "*******6 intercepts the pass. Turnover to the Bears. Timeout."
+    },
+    {
+      "id": "BY093",
+      "drillId": "gm11",
+      "raw": "start 20"
+    },
+    {
+      "id": "BY094",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, whose very long pass to 80 is incomplete."
+    },
+    {
+      "id": "BY095",
+      "drillId": "gm11",
+      "raw": "81 snaps to 5, who passes to 40, who catches it and makes a Bears touchdown. (Valor Menn, back from injury.)"
+    },
+    {
+      "id": "BY096",
+      "drillId": "gm11",
+      "raw": "*******Siwoo's kick is good. The Bears win 54-8, called with 59 seconds left in the third."
     }
   ],
   "coachNotes": [
@@ -25899,7 +27677,7 @@ const BASELINE = {
         [
           "2nd",
           "SMA",
-          "Ash Vrielink intercepted at the 40 and ran it to the 50; Alex Houston then ran it the rest of the way in. Kick wide.",
+          "Raine Marsh intercepted at the 40 and ran it to the 50; Alex Houston then ran it the rest of the way in. Kick wide.",
           "36–0",
           "Alex Houston",
           "rush",
@@ -25952,15 +27730,11 @@ const BASELINE = {
       "worked": [
         [
           "Raine Marsh",
-          "The game of his season. An interception returned for a touchdown, a receiving touchdown, a second one caught in the end zone, and two kick returns out past the 40."
+          "The game of his season. An interception returned for a touchdown and a second that set up another score, a receiving touchdown, a third caught in the end zone, a 25-yard catch-and-run for a first down, and two kick returns out past the 40."
         ],
         [
           "Cooper Dailey",
           "Two rushing touchdowns, a 13-yard carry, and the run that made the final extra point."
-        ],
-        [
-          "Ash Vrielink",
-          "An interception that set up a score, a pass broken up, a share of two tackles, and a 25-yard catch-and-run for a first down."
         ],
         [
           "Siwoo Ahn",
@@ -25994,17 +27768,12 @@ const BASELINE = {
         [
           "",
           "Raine Marsh",
-          "Two receiving touchdowns, a pick six, and two kick returns. The best individual game anyone has had this season."
+          "Two receiving touchdowns, a pick six, a second interception, and two kick returns. The best individual game anyone has had this season."
         ],
         [
           "",
           "Cooper Dailey",
           "Two rushing touchdowns and the extra point that made it 59."
-        ],
-        [
-          "",
-          "Ash Vrielink",
-          "An interception, a pass broken up, and a 25-yard gain that produced a first down."
         ],
         [
           "",
@@ -26067,7 +27836,7 @@ const BASELINE = {
             "Caught from Major between the 20 and the 15. “We'll call it nine yards.”"
           ],
           [
-            "Ash Vrielink",
+            "Raine Marsh",
             25,
             "Caught from Major and carried to the 35 for a first down. “About 25 yards.”"
           ],
@@ -26084,7 +27853,7 @@ const BASELINE = {
         ],
         "returns": [
           [
-            "Ash Vrielink",
+            "Raine Marsh",
             10,
             "Interception caught at about the 40 and returned to the 50, setting up a touchdown."
           ],
@@ -26133,9 +27902,9 @@ const BASELINE = {
           "Stepped in front of a pass and took it back for a touchdown."
         ],
         [
-          "Ash Vrielink",
+          "Raine Marsh",
           "interception",
-          "Caught at the 40 and returned to the 50, setting up a score."
+          "Caught at the 40 and returned to the 50, setting up a score. (Recorded as 22 on the night — that is Raine's game number.)"
         ],
         [
           "Cooper Clark",
@@ -26189,10 +27958,6 @@ const BASELINE = {
           "name": "Caleb Arrington"
         },
         {
-          "num": "22",
-          "name": "Ash Vrielink"
-        },
-        {
           "num": "6",
           "name": "Raine Marsh"
         },
@@ -26203,6 +27968,10 @@ const BASELINE = {
         {
           "num": "80",
           "name": "Jax Bishop"
+        },
+        {
+          "num": "6",
+          "name": "Raine Marsh"
         }
       ]
     },
@@ -28913,6 +30682,154 @@ const BASELINE = {
       "maddie": "“We cannot live off of a substantial lead. We can only live off of sustainable growth.” Said in the third quarter while the Bears were 23 points up and trading touchdowns."
     },
     {
+      "id": "g1016",
+      "date": "2026-10-16",
+      "kickoff": null,
+      "opponent": "Waco Valor",
+      "opponentNote": "AWAY. Lost 44-0, stopped on the mercy rule. No recording - the record here is Coach Followell's export.",
+      "us": 0,
+      "them": 44,
+      "map": [
+        [
+          "2",
+          "David Followell",
+          "31"
+        ],
+        [
+          "3",
+          "Alex Houston",
+          "8"
+        ],
+        [
+          "5",
+          "Major Howard",
+          "5"
+        ],
+        [
+          "7",
+          "Marshall Mehrens",
+          "19"
+        ],
+        [
+          "11",
+          "Casen Nash",
+          "4"
+        ],
+        [
+          "12",
+          "Elijah Boyd-Sanders",
+          "23"
+        ],
+        [
+          "20",
+          "Jacob Becker",
+          "13"
+        ],
+        [
+          "21",
+          "Landon Douglass",
+          "5B"
+        ],
+        [
+          "22",
+          "Raine Marsh",
+          "6"
+        ],
+        [
+          "88",
+          "Jax Bishop",
+          "80"
+        ]
+      ],
+      "unmapped": [],
+      "unmappedNote": "",
+      "scoring": [
+        [
+          "1st",
+          "Valor",
+          "Forty-three yards on third and one.",
+          "0-6",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Valor",
+          "Seventy-nine yards on the first play after a Bears stand at the 2.",
+          "0-14",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Valor",
+          "Thirty-nine yards straight after an interception.",
+          "0-22",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Valor",
+          "A seven-play drive from the Bears 21.",
+          "0-30",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Valor",
+          "Forty-seven yards after a turnover on downs.",
+          "0-36",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Valor",
+          "Five yards after a second interception.",
+          "0-44",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "takeaways": [],
+      "tackles": [],
+      "shape": "A 44-0 loss, stopped on the mercy rule. The Bears ran 44 scrimmage plays for 124 yards at 3.2 a play, against 15.8 for Valor. Four of Valor's six touchdowns came straight off a Bears turnover or a turnover on downs. The one that will sting: first and goal at the Valor 1, four plays, no points.",
+      "worked": [
+        [
+          "Marshall Mehrens",
+          "In on three stops, the most of any Bear in the log."
+        ]
+      ],
+      "didnt": [
+        [
+          "Short yardage",
+          "First and goal at the 1 and four plays to score from there. The Bears lost a yard and turned it over."
+        ],
+        [
+          "Field position",
+          "Three Valor touchdown drives started inside the Bears 40."
+        ]
+      ],
+      "notable": [],
+      "injuries": [],
+      "opponentPlayers": [],
+      "maddie": ""
+    },
+    {
       "id": "g1023",
       "date": "2026-10-23",
       "kickoff": "19:02",
@@ -29444,6 +31361,426 @@ const BASELINE = {
       ],
       "opponentPlayers": [],
       "maddie": "On a Cardinals player throwing the ball at a Bear and both fouls offsetting: “I think it was insane that one of the guys on the other team could throw a football directly at one of our players intentionally and then the thing that'll happen is offset of both fouls.”"
+    },
+    {
+      "id": "g1030",
+      "date": "2026-10-30",
+      "kickoff": null,
+      "opponent": "Bracken Christian",
+      "opponentNote": "The Warriors. AWAY. Called on the 45-point rule at half time. Charted by hand - no recording was possible.",
+      "us": 0,
+      "them": 52,
+      "map": [
+        [
+          "2",
+          "David Followell",
+          "31"
+        ],
+        [
+          "3",
+          "Alex Houston",
+          "8"
+        ],
+        [
+          "5",
+          "Major Howard",
+          "5"
+        ],
+        [
+          "6",
+          "Cash Gilliand",
+          "57"
+        ],
+        [
+          "7",
+          "Marshall Mehrens",
+          "19"
+        ],
+        [
+          "11",
+          "Casen Nash",
+          "4"
+        ],
+        [
+          "15",
+          "Mason Litt",
+          "81"
+        ],
+        [
+          "20",
+          "Jacob Becker",
+          "13"
+        ],
+        [
+          "21",
+          "Landon Douglass",
+          "5B"
+        ],
+        [
+          "22",
+          "Raine Marsh",
+          "6"
+        ],
+        [
+          "25",
+          "Aiden Lee",
+          "25A"
+        ],
+        [
+          "27",
+          "Dylan Cavazos",
+          "45"
+        ],
+        [
+          "41",
+          "Siwoo Ahn",
+          "41"
+        ],
+        [
+          "71",
+          "Dom Knight",
+          "75"
+        ],
+        [
+          "88",
+          "Jax Bishop",
+          "80"
+        ]
+      ],
+      "unmapped": [],
+      "unmappedNote": "",
+      "scoring": [
+        [
+          "1st",
+          "Bracken",
+          "Off an interception on the Bears' first pass of the night.",
+          "0-8",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Bracken",
+          "Twenty-three yards on one run.",
+          "0-16",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Bracken",
+          "Extra point blocked by Alex Houston.",
+          "0-22",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Bracken",
+          "Extra point blocked.",
+          "0-28",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1st",
+          "Bracken",
+          "An interception returned for the touchdown.",
+          "0-36",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "2nd",
+          "Bracken",
+          "After a turnover on downs at the Bears 28.",
+          "0-44",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "2nd",
+          "Bracken",
+          "A fumble picked up and returned for the touchdown.",
+          "0-52",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "takeaways": [
+        [
+          "",
+          "fumble recovery",
+          "The Bears recovered a Warriors fumble at their own 1 early in the second. No name was caught."
+        ]
+      ],
+      "tackles": [],
+      "shape": "A 52-0 loss called at half time on the 45-point rule, and the only shut-out against the Bears this season. Three interceptions and a lost fumble, two of them returned for touchdowns, accounted for a third of the Warriors' points. The Bears reached the Warriors 39 once and never got closer. Charted by hand with no recording, so this is the thinnest record of any game this season and the missing plays are marked rather than guessed at.",
+      "worked": [
+        [
+          "Alex Houston",
+          "Blocked an extra point, and in on a goal-line stop."
+        ],
+        [
+          "David Followell",
+          "Three stops, the most of any Bear on the night."
+        ]
+      ],
+      "didnt": [
+        [
+          "Turnovers",
+          "Three interceptions and a lost fumble. Two were returned for touchdowns and a third set up the opening score."
+        ],
+        [
+          "Protection",
+          "A sack, a bad snap and a dropped punt. Four of the Bears' possessions ended without a first down."
+        ]
+      ],
+      "notable": [],
+      "injuries": [],
+      "opponentPlayers": [],
+      "maddie": ""
+    },
+    {
+      "id": "g1107",
+      "date": "2026-11-07",
+      "kickoff": "16:00",
+      "opponent": "Baytown Christian",
+      "opponentNote": "The Bulldogs. AWAY. Called on the 45-point rule with 59 seconds left in the third.",
+      "us": 54,
+      "them": 8,
+      "map": [
+        [
+          "1",
+          "Cooper Dailey",
+          "12"
+        ],
+        [
+          "2",
+          "David Followell",
+          "31"
+        ],
+        [
+          "3",
+          "Alex Houston",
+          "8"
+        ],
+        [
+          "5",
+          "Major Howard",
+          "5"
+        ],
+        [
+          "6",
+          "Cash Gilliand",
+          "57"
+        ],
+        [
+          "7",
+          "Marshall Mehrens",
+          "19"
+        ],
+        [
+          "12",
+          "Elijah Boyd-Sanders",
+          "23"
+        ],
+        [
+          "13",
+          "Valor Menn",
+          "40"
+        ],
+        [
+          "15",
+          "Mason Litt",
+          "81"
+        ],
+        [
+          "20",
+          "Jacob Becker",
+          "13"
+        ],
+        [
+          "21",
+          "Landon Douglass",
+          "5B"
+        ],
+        [
+          "22",
+          "Raine Marsh",
+          "6"
+        ],
+        [
+          "25",
+          "Aiden Lee",
+          "25A"
+        ],
+        [
+          "41",
+          "Siwoo Ahn",
+          "41"
+        ],
+        [
+          "88",
+          "Jax Bishop",
+          "80"
+        ]
+      ],
+      "unmapped": [],
+      "unmappedNote": "",
+      "scoring": [
+        [
+          "1st",
+          "SMA",
+          "Aiden snapped, Major threw, Cooper Dailey ran it in. The extra point could not be teed up and the run was blocked.",
+          "6-0",
+          "Cooper Dailey",
+          "catch",
+          "",
+          ""
+        ],
+        [
+          "2nd",
+          "SMA",
+          "Not charted - the scoreboard moved by two scores and only one was caught.",
+          "14-0",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "2nd",
+          "SMA",
+          "Jacob Becker, at the end of a drive Raine Marsh carried.",
+          "22-0",
+          "Jacob Becker",
+          "catch",
+          "Siwoo Ahn",
+          "good"
+        ],
+        [
+          "2nd",
+          "SMA",
+          "Cooper Dailey again, after the Bears recovered their own loose snap.",
+          "30-0",
+          "Cooper Dailey",
+          "catch",
+          "Siwoo Ahn",
+          "blocked then retaken, good"
+        ],
+        [
+          "3rd",
+          "SMA",
+          "Cooper Dailey lost it on the line and Raine Marsh fell on it in the end zone.",
+          "38-0",
+          "Raine Marsh",
+          "recovery",
+          "Siwoo Ahn",
+          "good"
+        ],
+        [
+          "3rd",
+          "Baytown",
+          "Their only score, with the two-point kick.",
+          "38-8",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "3rd",
+          "SMA",
+          "Cooper Dailey from a yard or two out.",
+          "46-8",
+          "Cooper Dailey",
+          "catch",
+          "Siwoo Ahn",
+          "good"
+        ],
+        [
+          "3rd",
+          "SMA",
+          "Valor Menn, back from injury, and it ended the game.",
+          "54-8",
+          "Valor Menn",
+          "catch",
+          "Siwoo Ahn",
+          "good"
+        ]
+      ],
+      "takeaways": [
+        [
+          "Raine Marsh",
+          "interception",
+          "Fourth down in the third, and the Bears scored from it."
+        ],
+        [
+          "Raine Marsh",
+          "fumble recovery",
+          "Fell on a loose ball in the end zone for the touchdown."
+        ]
+      ],
+      "tackles": [],
+      "shape": "A 54-8 win called on the 45-point rule with 59 seconds left in the third, and the second shut-out the Bears nearly had - Baytown's only score came late in the third. Cooper Dailey scored three times. Siwoo Ahn was good on every kick that counted after a rough start, including one blocked and retaken. Valor Menn played his first game back from injury and caught the touchdown that ended it.",
+      "worked": [
+        [
+          "Cooper Dailey",
+          "Three touchdowns. A commentator on the night: that man moves like a freight train."
+        ],
+        [
+          "Jacob Becker",
+          "Seven stops, the busiest Bear on defence again."
+        ],
+        [
+          "Raine Marsh",
+          "An interception, a fumble recovery in the end zone for a touchdown, and the catching all night."
+        ],
+        [
+          "Siwoo Ahn",
+          "Five extra points, including one blocked and retaken."
+        ]
+      ],
+      "didnt": [
+        [
+          "The opening kickoffs",
+          "Two kicked out of bounds in a row, both flagged, before the third went into the end zone."
+        ],
+        [
+          "One Bears score went uncharted",
+          "The scoreboard moved from 6 to 22 with only one touchdown recorded in between."
+        ]
+      ],
+      "notable": [
+        [
+          "",
+          "Valor Menn",
+          "Back from injury, and scored."
+        ],
+        [
+          "",
+          "Cooper Dailey",
+          "Three touchdowns."
+        ]
+      ],
+      "injuries": [],
+      "opponentPlayers": [],
+      "maddie": ""
     }
   ]
 };
@@ -29769,6 +32106,20 @@ function parseLine(text, ctx) {
   ctx = ctx || { kind: "play", startAbs: 40 };
   let raw = String(text || "").trim();
   if (!raw) return null;
+  /* A row Maddie starred is one she flagged as missing or not to be trusted, and
+     that has to win over everything below. Several of the shorthand kinds —
+     a snap call, a tally, a tackle, a matchup — return early, before the usual
+     partial test further down, so a starred one used to land in the statistics
+     anyway. Read the row without its asterisks, then mark the result partial. */
+  if (raw.indexOf("*") > -1 && !/^[*?]+$/.test(raw)) {
+    const inner = parseLine(raw.replace(/\*+/g, " ").trim(), ctx);
+    if (inner && !inner.partial) {
+      inner.partial = true;
+      inner.warnings = (inner.warnings || []).concat(
+        "You marked this one — part of it is missing or may be wrong");
+    }
+    return inner;
+  }
   /* "switching to super long" — coach changed the ball being thrown. Applies to
      every line after it until it changes again, the same way "start 30" works. */
   /* ---- Down and distance -------------------------------------------------
@@ -30046,6 +32397,19 @@ function parseLine(text, ctx) {
   if (["incomplete", "drop", "int"].includes(outcome)) endN = null;
   /* You told me where it ended up. That's a whole play — I don't need a verb too. */
   if (recovered && (!outcome || outcome === "drop")) outcome = "fumble";
+  /* "throws long to 22 in the end zone, but the pass does not land" is not a
+     touchdown, and neither is "drops it — it would have been a touchdown".
+     The word that scores the play sits in the same sentence as the words that
+     take it away, so a bare keyword match credits a score that never happened.
+     Three of these were on the site: two receiving touchdowns and a passing one
+     that nobody actually threw. If the row says the ball was not caught, the
+     touchdown comes off and the row is read as an incompletion instead. */
+  if (outcome === "touchdown" &&
+      /\b(?:does ?n[o']t|did ?n[o']t|not|never|would have been|could have been|almost)\b[^.]*\b(?:caught|catch|land|lands|landed|come near|secure[d]?|hold|held|complete[d]?)\b/i
+        .test(raw) ||
+      (outcome === "touchdown" && /\b(?:incomplete|dropp?e?[sd]?\b[^.]*would have been)\b/i.test(raw))) {
+    outcome = /\bdrop/i.test(raw) ? "drop" : "incomplete";
+  }
   /* "23 intercepts it" and "8 recovers it" name the defender without a "by",
      so he lands among the tacklers. He won the ball; he did not make a tackle. */
   if (outcome === "int" && tacklers.length) { takers.push(...tacklers.splice(0)); }
@@ -30687,7 +33051,7 @@ function render() {
     ? nPrac + " practices recorded · " + playCount() + " plays"
       + (n ? " · " + n + " correction" + (n === 1 ? "" : "s") : "")
     : "waiting for your first practice";
-  ({ board: renderBoard, coach: renderCoach, plays: renderPlays, game: renderGame, more: renderMore }[VIEW] || renderBoard)();
+  ({ board: renderBoard, coach: renderCoach, plays: renderPlays, game: renderGame, more: renderMore, me: renderMe }[VIEW] || renderBoard)();
 }
 
 function editBanner() {
@@ -31542,6 +33906,314 @@ function renderGame() {
     <div class="card"><h3 style="margin-top:0">Maddie's note</h3>
       <p>${esc(g.maddie)}</p></div>`;
   }).join("");
+}
+
+/* ==========================================================================
+   MY STATS — a boy picks his name and prints his own season on one page.
+
+   Deliberately stats only. Coach feedback stays in its own section, the same
+   rule as everywhere else on the site: a sheet that shows praise would also
+   show its absence, and Maddie only ever catches a fraction of what is said.
+
+   Everything here is derived the same way the board is, so these numbers can
+   never drift from the ones the coaches see.
+   ========================================================================== */
+const MEKEY = "sma_dash_me";
+function meChoice() {
+  try { return localStorage.getItem(MEKEY) || ""; } catch (e) { return ""; }
+}
+function setMeChoice(v) {
+  try { v ? localStorage.setItem(MEKEY, v) : localStorage.removeItem(MEKEY); } catch (e) {}
+}
+
+/* One pass over the games, returning this player's line and his row per game. */
+function seasonFor(num) {
+  const per = [], tot = blank();
+  const add = (into, from) => { Object.keys(from).forEach(k => {
+    if (typeof from[k] === "number") into[k] = (into[k] || 0) + from[k]; }); };
+
+  BASELINE.drills.filter(d => d.isGame).forEach(d => {
+    const pr = practiceOf(d.practiceId);
+    const g = (BASELINE.games || []).find(x => x.date === (pr && pr.date));
+    const S = statsFor(readDrill(d.id));
+    const s = S[num] || blank();
+    add(tot, s);
+    /* stops are counted the way the supplement counts them: every player
+       named on a tackle gets one credit, so two boys on one stop is two. */
+    let stops = 0;
+    readDrill(d.id).forEach(r => {
+      const p = r.p; if (!p || p.partial) return;
+      if (p.kind === "goodtackle") stops += (p.men || []).filter(m => canonNum(m) === num).length;
+      else if (p.goodTackles) stops += p.goodTackles.filter(m => canonNum(m) === num).length;
+    });
+    const takes = g ? (g.takeaways || []).filter(t => t[0] === nameOf(num)).length : 0;
+    const tds = g ? (g.scoring || []).filter(r => r[4] === nameOf(num)).length : 0;
+    /* A blank row reads as "did nothing", so a game he was known to be out for
+       says so instead. Only a closed period counts. An injury opened and never
+       closed is an entry nobody went back to, not evidence that he missed every
+       game after it, and a sheet should not assert absence on that basis. */
+    let sp = pr ? outSpell(num, pr.date) : null;
+    if (sp && !sp.to) sp = null;
+    per.push({ date: pr ? pr.date : "", opp: g ? g.opponent : (d.name || ""),
+               us: g ? g.us : null, them: g ? g.them : null,
+               s: s, stops: stops, takes: takes, tds: tds,
+               outWhy: sp ? (sp.why || "out — injured") : null });
+    tot.__stops = (tot.__stops || 0) + stops;
+    tot.__takes = (tot.__takes || 0) + takes;
+    tot.__tds   = (tot.__tds   || 0) + tds;
+  });
+  per.sort((a, b) => a.date < b.date ? -1 : 1);
+  return { tot, per };
+}
+
+function renderMe() {
+  const el = $("#meArea");
+  const who = meChoice();
+  const roster = BASELINE.players.filter(p => p.num && nameOf(p.num))
+    .sort((a, b) => nameOf(a.num).localeCompare(nameOf(b.num)));
+
+  const picker = `<div class="card noprint">
+    <h2 style="margin-top:0">Your stats, on one page</h2>
+    <p class="muted" style="margin-top:-4px">Pick your name, then press the button to print it or save it as a PDF.</p>
+    <select id="mePick" style="width:100%;padding:11px;font-size:16px;border-radius:10px;border:1px solid var(--line)">
+      <option value="">— choose your name —</option>
+      ${roster.map(p => `<option value="${esc(String(p.num))}"${String(p.num) === who ? " selected" : ""}>${esc(nameOf(p.num))} — #${esc(gameNumOf(p.num) || String(p.num))}</option>`).join("")}
+    </select>
+    ${who ? `<button class="btn" id="mePdf" style="margin-top:10px;width:100%;min-height:46px;font-size:16px">⬇ Save my stats as a PDF</button>
+    <p class="muted" style="margin:8px 0 0;font-size:12px">${esc(pdfHint())}</p>
+    <button class="btn sm" id="mePrint" style="margin-top:8px">Or print it on paper</button>` : ""}
+  </div>`;
+
+  if (!who) { el.innerHTML = picker; wireMe(); return; }
+
+  const name = nameOf(who) || "", gnum = gameNumOf(who) || who;
+  const { tot, per } = seasonFor(who);
+  const kick = kickingFor(who);
+  per.forEach(r => { const k = kick.byGame[r.date]; if (k) r.kick = k; });
+  const played = per.filter(r => (r.s.catches || 0) + (r.s.carries || 0) + (r.s.snaps || 0)
+                                 + r.stops + r.takes + r.tds + (r.kick ? r.kick.tried : 0) > 0);
+
+  const big = (v, c) => `<div><div class="bignum">${v}</div><div class="bigcap">${esc(c)}</div></div>`;
+  const cells = [];
+  if (tot.__tds)                 cells.push(big(tot.__tds, tot.__tds === 1 ? "touchdown" : "touchdowns"));
+  if (tot.catches)               cells.push(big(tot.catches, "catches"));
+  if (tot.carries)               cells.push(big(tot.carries, "carries"));
+  if (tot.snaps)                 cells.push(big(tot.snaps, "snaps"));
+  if (tot.__stops)               cells.push(big(tot.__stops, "stops"));
+  if (tot.__takes)               cells.push(big(tot.__takes, "takeaways"));
+  if (tot.att)                   cells.push(big(tot.comp + " / " + tot.att, "passing"));
+  if (kick.tried)                cells.push(big(kick.made + " / " + kick.tried, "extra points"));
+  const empty = !cells.length;
+  if (empty)                     cells.push(big("—", "nothing charted"));
+  const feats = featsFor(who, tot, per, kick);
+
+  const row = r => {
+    const bits = [];
+    if (r.s.catches) bits.push(r.s.catches + " of " + (r.s.targets || r.s.catches) + " caught");
+    if (r.s.carries) bits.push(r.s.carries + (r.s.carries === 1 ? " carry" : " carries"));
+    if (r.s.snaps)   bits.push(r.s.snaps + " snaps");
+    if (r.s.att)     bits.push(r.s.comp + " of " + r.s.att + " thrown");
+    if (r.stops)     bits.push(r.stops + (r.stops === 1 ? " stop" : " stops"));
+    if (r.takes)     bits.push(r.takes + (r.takes === 1 ? " takeaway" : " takeaways"));
+    if (r.kick)      bits.push(r.kick.made + " of " + r.kick.tried + " extra points");
+    const res = r.us == null ? "" : (r.us > r.them ? "W " : r.us < r.them ? "L " : "D ") + r.us + "–" + r.them;
+    const did = bits.length ? esc(bits.join(", "))
+      : r.outWhy ? `<i>${esc(r.outWhy)}</i>` : "—";
+    return `<tr>
+      <td style="white-space:nowrap">${esc(dateLabel(r.date))}</td>
+      <td><b>${esc(r.opp)}</b> <span class="muted">${esc(res)}</span></td>
+      <td class="n" style="font-weight:800;font-size:17px">${r.tds || ""}</td>
+      <td class="muted">${did}</td></tr>`;
+  };
+
+  el.innerHTML = picker + `
+  <div class="card">
+    <div class="sheet-hd">
+      <b>${esc(name)} <span style="color:var(--ink2);font-weight:600">#${esc(String(gnum))}</span></b>
+      <span>San Marcos Academy Bears · 2026 season · ${played.length} of ${per.length} games</span>
+    </div>
+    <div class="statgrid">${cells.join("")}</div>
+  </div>
+  ${feats.length ? `<div class="card">
+    <h2 style="margin-top:0">His season</h2>
+    <ul style="margin:0;padding-left:20px;line-height:1.65">
+      ${feats.map(f => `<li>${esc(f.charAt(0).toUpperCase() + f.slice(1))}</li>`).join("")}
+    </ul>
+  </div>` : ""}
+  <div class="card">
+    <h2 style="margin-top:0">Game by game</h2>
+    <table>
+      <tr><th>Date</th><th>Opponent</th><th class="n">TD</th><th>What he did</th></tr>
+      ${per.map(row).join("")}
+    </table>
+    ${empty ? `<p class="muted" style="margin-top:10px;font-size:11.5px">
+      Nothing is charted to this number yet. That is a gap in the charting rather than
+      a statement about the season — plays are only recorded when the number on the
+      field could be read from the sideline.</p>` : ""}
+    <p class="muted" style="margin-top:10px;font-size:11.5px">
+      Catches, carries and snaps are read from the play-by-play charted at every game.
+      Stops are tackles named on the recording as they happened — one person watching a
+      live game cannot catch them all, so this is a floor and not a count.
+      Touchdowns and takeaways come from the game records.
+    </p>
+  </div>`;
+  wireMe();
+}
+
+/* His game jersey, for the sheet — the number on his back, not the one the
+   dashboard files him under. */
+function gameNumOf(dashNum) {
+  const g = (BASELINE.games || []), nm = nameOf(dashNum);
+  /* Match on the name first. Matching on the dashboard number alone is not
+     safe: a boy with no mapping would fall through to his dashboard number,
+     and some of those collide with another boy's game jersey — Ash Vrielink
+     is 22 here and Raine Marsh is 22 on the field. */
+  for (let i = g.length - 1; i >= 0; i--) {
+    const byName = nm && (g[i].map || []).find(r => r[1] === nm);
+    if (byName) return byName[0];
+  }
+  for (let i = g.length - 1; i >= 0; i--) {
+    const hit = (g[i].map || []).find(r => r[2] && String(r[2]) === String(dashNum));
+    if (hit) return hit[0];
+  }
+  return null;
+}
+
+/* Every player's season side by side, so a boy's sheet can say where he came
+   on the team. Built once and kept, because it reads every game drill. */
+let _LEAGUE = null;
+function league() {
+  if (_LEAGUE) return _LEAGUE;
+  const agg = {};
+  const get = n => (agg[n] = agg[n] || { catches: 0, targets: 0, carries: 0,
+                                         snaps: 0, stops: 0, tds: 0, takes: 0, kicks: 0 });
+  BASELINE.drills.filter(d => d.isGame).forEach(d => {
+    const items = readDrill(d.id), S = statsFor(items);
+    Object.keys(S).forEach(n => { if (!nameOf(n)) return;
+      const a = get(n), s = S[n];
+      a.catches += s.catches || 0; a.targets += s.targets || 0;
+      a.carries += s.carries || 0; a.snaps += s.snaps || 0; });
+    items.forEach(r => { const p = r.p; if (!p || p.partial) return;
+      const men = p.kind === "goodtackle" ? (p.men || []) : (p.goodTackles || []);
+      men.forEach(m => { const c = canonNum(m); if (nameOf(c)) get(c).stops++; }); });
+  });
+  (BASELINE.games || []).forEach(g => {
+    (g.scoring || []).forEach(r => { const n = numOfName(r[4]); if (n) get(n).tds++;
+      const k = numOfName(r[6]); if (k && /good/.test(r[7] || "")) get(k).kicks++; });
+    (g.takeaways || []).forEach(t => { const n = numOfName(t[0]); if (n) get(n).takes++; });
+  });
+  _LEAGUE = agg; return agg;
+}
+function numOfName(name) {
+  if (!name) return null;
+  const p = BASELINE.players.find(x => x.name === name);
+  return p ? String(p.num) : null;
+}
+
+/* Where he finished on the team in one category, if it is worth saying. */
+function rankIn(num, key) {
+  const L = league(), mine = (L[num] || {})[key] || 0;
+  if (!mine) return 0;
+  const better = Object.keys(L).filter(n => (L[n][key] || 0) > mine).length;
+  return better < 3 ? better + 1 : 0;
+}
+
+/* ==========================================================================
+   What he did well. Everything here is derived or quoted from the game
+   records — nothing is invented, and nothing is a judgement.
+
+   Deliberately built so that every boy who appeared at all gets at least one
+   line. A section that is full for some and empty for others says something
+   about the charting, not about the player, and it would be read the other way.
+   ========================================================================== */
+function featsFor(num, tot, per, kick) {
+  const out = [], nm = nameOf(num), ORD = ["", "most", "second most", "third most"];
+  const say = t => { if (t && out.indexOf(t) === -1) out.push(t); };
+
+  [["tds", "touchdowns"], ["catches", "catches"], ["stops", "stops"],
+   ["snaps", "snaps"], ["takes", "takeaways"], ["carries", "carries"]].forEach(([k, label]) => {
+    const r = rankIn(num, k);
+    if (r) say(ORD[r] + " " + label + " on the team this season" +
+               " (" + (league()[num][k]) + ")");
+  });
+
+  const byTd = per.filter(r => r.tds).sort((a, z) => z.tds - a.tds)[0];
+  if (byTd && byTd.tds >= 2)
+    say(byTd.tds + " touchdowns in one game, against " + byTd.opp);
+
+  const byStop = per.filter(r => r.stops).sort((a, z) => z.stops - a.stops)[0];
+  if (byStop && byStop.stops >= 4)
+    say(byStop.stops + " stops against " + byStop.opp + ", his busiest night on defence");
+
+  const perfect = per.filter(r => (r.s.targets || 0) >= 5 && r.s.catches === r.s.targets)
+                     .sort((a, z) => z.s.targets - a.s.targets)[0];
+  if (perfect)
+    say("caught everything thrown at him against " + perfect.opp +
+        " — " + perfect.s.targets + " from " + perfect.s.targets);
+
+  if (kick.tried >= 4)
+    say(kick.made + " extra points from " + kick.tried + " across the season");
+
+  /* Lines already written about him in the game records, in their own words. */
+  const quoted = [];
+  (BASELINE.games || []).forEach(g => {
+    (g.worked || []).forEach(w => { if (w[0] === nm && w[1]) quoted.push([g.opponent, w[1]]); });
+  });
+  quoted.slice(0, 2).forEach(q => say(q[1] + " (" + q[0] + ")"));
+
+  if (!out.length) {
+    const played = per.filter(r => !r.outWhy &&
+      ((r.s.catches || 0) + (r.s.carries || 0) + (r.s.snaps || 0) + r.stops + r.takes + r.tds)).length;
+    if (played) say("on the field and charted in " + played +
+                    (played === 1 ? " game" : " games") + " this season");
+  }
+  return out;
+}
+
+/* Extra points, which never show up in the play-by-play as a player's touch. */
+function kickingFor(num) {
+  const nm = nameOf(num), out = { made: 0, tried: 0, byGame: {} };
+  if (!nm) return out;
+  (BASELINE.games || []).forEach(g => (g.scoring || []).forEach(r => {
+    if (r[6] !== nm) return;
+    out.tried++; const good = /good/.test(r[7] || ""); if (good) out.made++;
+    const k = out.byGame[g.date] = out.byGame[g.date] || { made: 0, tried: 0 };
+    k.tried++; if (good) k.made++;
+  }));
+  return out;
+}
+
+/* A page with no outside libraries cannot write a PDF file by itself, and this
+   page deliberately has none — everything is inlined so it works wherever it is
+   served from. What every browser does have is "Save as PDF" inside the print
+   dialog, which produces exactly the same one page. So the button opens that,
+   and the hint says where to click, because the step people miss is choosing
+   the destination rather than the printer. */
+function pdfHint() {
+  const ua = (navigator.userAgent || "");
+  if (/iPhone|iPad|iPod/i.test(ua))
+    return "In the box that opens, press Share, then Save to Files.";
+  if (/Android/i.test(ua))
+    return "In the box that opens, choose Save as PDF, then Save.";
+  return "In the box that opens, set Destination to \u201cSave as PDF\u201d, then Save.";
+}
+
+/* The browser names the saved file after the page title, so give it his name
+   for the moment the dialog is open, then put it back. */
+function printSheet() {
+  const who = meChoice(), nm = nameOf(who);
+  const was = document.title;
+  if (nm) document.title = nm + " \u2014 SMA Bears 2026 season";
+  try { window.print(); } finally { setTimeout(() => { document.title = was; }, 1000); }
+}
+
+function wireMe() {
+  const sel = $("#mePick");
+  if (sel) sel.onchange = () => { setMeChoice(sel.value); renderMe(); };
+  const pdf = $("#mePdf");
+  if (pdf) pdf.onclick = printSheet;
+  const btn = $("#mePrint");
+  if (btn) btn.onclick = printSheet;
 }
 
 function renderMore() {
