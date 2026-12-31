@@ -9,6 +9,17 @@ name Apple mangled. A parser turns it into structured plays, and a single
 self-contained HTML page turns those into a dashboard the coaching staff opens
 behind a school Google sign-in.
 
+### ▶ [Open the dashboard](https://theincrediblemsm.github.io/sma-analytics-dashboard/)
+
+The whole season, running in your browser. All five tabs, filter by week, pick a
+player and print his sheet. Sample data — every person named is invented — but the
+parser, the views and the 4,548 charted plays are the real ones.
+
+And the two reports written for the coaching staff:
+
+- 📄 **[Season — complete game statistics](report-season-statistics-SAMPLE.pdf)** — results, team comparison, offense and defense by game, individual tables
+- 📄 **[Defensive & charting supplement](report-defensive-supplement-SAMPLE.pdf)** — the defensive record the staff's own export was missing
+
 ## The season this was built for
 
 |  |  |
@@ -47,7 +58,13 @@ staff in plain, fair language, ready to send.
 Every number here carries its caveat next to it rather than in a footnote —
 the tackles list opens by saying it is *not* a count of tackles.
 
-![The coaches' view](preview-coaches.png)
+![The coaches' view — every player, what each actually did](preview-coaches.png)
+
+And the section that reminds coaches what they said, with praise marked and the
+caveat at the top: this is only what carried far enough to be heard from the
+sideline.
+
+![What the coaches said](preview-coach-notes.png)
 
 ### Every Play — for the analyst
 
@@ -55,7 +72,7 @@ The charted record itself. This one is behind the scenes: it exists so the
 analyst can find what needs reviewing, with flagged and uncertain lines marked
 as such rather than quietly counted.
 
-![Every play](preview-plays.png)
+*(No screenshot — this one is a long scroll of charted lines, and it reads better in the live dashboard than in a picture.)*
 
 ### Games — the score, and what it turned on
 
@@ -75,11 +92,6 @@ page: his totals, what he did in every game, and the things he did best. One
 button prints it or saves it as a PDF, so he can keep it or show someone.
 
 ![A player's season sheet](preview-player.png)
-
-Two reports written for the coaching staff, also with sample data:
-
-- [**Season — complete game statistics**](report-season-statistics-SAMPLE.pdf) — six pages: results, team comparison, offense and defense by game, and individual tables
-- [**Defensive & charting supplement**](report-defensive-supplement-SAMPLE.pdf) — three pages of the defensive record the staff's own export was missing
 
 *Sample data throughout. Every player, coach, opponent and quotation in the
 published files is invented — see [Privacy](#privacy).*
@@ -141,15 +153,6 @@ read, so the record and the corrections to it never get confused with each other
 | `SETUP.md` | First-time Apps Script setup |
 | `PUBLISH-SPLIT.md` | Publishing a new build |
 | `CHANGELOG.md` | What changed in each build |
-
-## Open it
-
-**[Open the dashboard →](https://theincrediblemsm.github.io/sma-analytics-dashboard/)**
-
-The whole season, running, in your browser. Click through all five tabs, filter
-by week, pick a player and print his sheet. Sample data — every person named is
-invented — but the parser, the views and the 4,548 charted plays are the real
-ones.
 
 ## Running the sample
 
