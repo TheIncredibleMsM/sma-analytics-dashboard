@@ -35,7 +35,7 @@ Sign in to your **school** Google account and open **script.google.com**.
 2. Execute as: **Me**
 3. Who has access: **Anyone in [your school]**  ← this is the access control
 4. **Deploy**, allow the permissions it asks for.
-5. Copy the web app URL. That's the link you send Coach Tinker.
+5. Copy the web app URL. That's the link you send the head coach.
 
 ## 5. Check it
 

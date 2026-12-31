@@ -5,7 +5,7 @@
    THIS IS A READ-ONLY COPY, for looking at. The live parser is inside
    SMA Dashboard.html. Editing this file changes nothing.
 
-   What it does: turns one line of Maddie's charting - "25A snaps to 5, who
+   What it does: turns one line of the analyst's charting - "25A snaps to 5, who
    passes to 12, who is tackled at the 30" - into a structured object the
    dashboard can count. Everything on the site is derived from these objects
    at page load, so a change here re-reads the whole season at once.
@@ -214,7 +214,7 @@ function parseLine(text, ctx) {
   ctx = ctx || { kind: "play", startAbs: 40 };
   let raw = String(text || "").trim();
   if (!raw) return null;
-  /* A row Maddie starred is one she flagged as missing or not to be trusted, and
+  /* A row the analyst starred is one she flagged as missing or not to be trusted, and
      that has to win over everything below. Several of the shorthand kinds —
      a snap call, a tally, a tackle, a matchup — return early, before the usual
      partial test further down, so a starred one used to land in the statistics
@@ -260,7 +260,7 @@ function parseLine(text, ctx) {
   const st = raw.trim().match(/^(?:switch(?:ing)? to|now (?:doing|on|throwing)|style[: ]|coach calls?(?! the play)|moving to|going to)\s*:?\s*(.+?)\s*(?:passes|balls|throws)?\s*$/i);
   if (st && st[1] && !/\d/.test(st[1]) && st[1].length < 30)
     return { kind: "style", value: st[1].trim().toLowerCase(), warnings: [], notes: [] };
-  /* "That is a bad snap from 66" / "a snap that was pretty good from Mickey".
+  /* "That is a bad snap from 66" / "a snap that was pretty good from Jordan".
      This is the snap-quality data that was missing, arriving as its own line. */
   const sg = raw.toLowerCase()
     .match(/\b(?:a\s+)?(terrible|awful|really bad|bad|poor|rough|low|high|wide|off|perfect|great|really good|pretty good|good|solid|clean|mid)\s+snap\b[^.]*?\b(?:from|by)\s+#?([a-z0-9]+)/)
@@ -362,7 +362,7 @@ function parseLine(text, ctx) {
   const tacklers = [], blockers = [], takers = [];
   /* Not every defender named after "by" made a tackle. Blocking a runner,
      intercepting a pass and falling on a loose ball are three different things,
-     and calling them all tackles overstates what Maddie actually saw. */
+     and calling them all tackles overstates what the analyst actually saw. */
   let byKind = "tackle";
   const BYBLOCK = ["blocked", "block", "blocks", "blocking", "covered", "covering", "cover"];
   const BYTAKE = ["intercepted", "intercepts", "picked", "recovered", "recovers", "grabbed"];
@@ -587,7 +587,7 @@ function readTally(words) {
 }
 
 /* A gain needs two points. We only have two when the ball was tracked from the
-   previous play — which is true in games and moving-ball drills, where Maddie
+   previous play — which is true in games and moving-ball drills, where the analyst
    says where the ball ended up and only names a start when it moved somewhere
    she didn't just say. In a static rep drill the ball resets every rep, so the
    distance down the field is not a gain and gets no number. */

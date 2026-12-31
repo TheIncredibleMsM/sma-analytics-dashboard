@@ -26,7 +26,11 @@ from it and is safe to overwrite.
 import json, re, shutil, sys, datetime, os
 
 FOLDER  = os.path.dirname(os.path.abspath(__file__))
-MASTER  = os.path.join(FOLDER, "SMA Dashboard.html")
+# The master carries real players, so it lives in private/, which is not
+# tracked. The repository publishes Dashboard-sample.html instead.
+MASTER  = os.path.join(FOLDER, "private", "SMA Dashboard.html")
+if not os.path.exists(MASTER):
+    MASTER = os.path.join(FOLDER, "SMA Dashboard.html")
 CHUNKS  = 4                       # how many files the plays are split across
 LETTERS = "abcdefghijklmnopqrstuvwxyz"
 

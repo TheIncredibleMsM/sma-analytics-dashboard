@@ -1,74 +1,78 @@
 # Pushing to GitHub
 
-GitHub is at `d46720d` (28 October). There is **1 commit** waiting, carrying
-everything since: three games, the corrections, and the new per-player sheets.
+You're on SSH now, so pushing your own commits is just:
 
-I can't reach GitHub from here, so the commit travels in a file: `sma-dec.bundle`.
+```
+git push origin main
+```
 
-## The commands
+No token, no password, nothing to expire.
 
-Open Terminal and paste these **one at a time**.
+## This time: one commit prepared for you
+
+There's a commit waiting in `sma-clean.bundle` that removes the real season from
+the public repository and publishes a sample build instead.
 
 ```
 cd ~/"SMA Analytics Dashboard"
 ```
 
 ```
-rm -f .git/index.lock .git/HEAD.lock
+git fetch sma-clean.bundle main:refs/remotes/clean/main
 ```
 
 ```
-git fetch sma-dec.bundle main:refs/remotes/bundle/main
-```
-
-```
-git diff --stat refs/remotes/bundle/main
-```
-
-That last one should print **nothing**. It's comparing your folder against the
-commit — I've checked all seven tracked files match, and this is you confirming
-it rather than taking my word for it. If it prints anything, stop and tell me.
-
-```
-git reset --hard refs/remotes/bundle/main
+git merge --ff-only refs/remotes/clean/main
 ```
 
 ```
 git push origin main
 ```
 
-## Why `reset --hard` is safe here
+### What the merge will do to your folder
 
-It normally means "throw away my uncommitted work", so it deserves the
-suspicion. It's safe in this case only because the commit contains exactly the
-bytes already on your disk — which is what the `git diff --stat` above proves.
-In any other situation it's the wrong command.
+It **deletes** five things from the folder, because they stop being tracked:
 
-## If something goes wrong
+- `SMA Dashboard.html`
+- `CONTINUE HERE.md`
+- `transcripts/`
+- both `SMA_Bears_2026_*.pdf`
 
-**"fatal: not a git repository"** — wrong folder. `pwd` should end in
-`SMA Analytics Dashboard`.
+**That is safe.** Every one of them has already been copied into `private/`, which
+git ignores and will not touch. Your master dashboard is now `private/SMA
+Dashboard.html`, and `build.py` already looks for it there.
 
-**It asks for a username and password** — username `TheIncredibleMsM`, password
-is your personal access token, not your Google password. I can't create or
-handle that token; it has to be you.
+If you'd rather see that for yourself before merging:
 
-**Stuck in a screen you can't escape** — press `q`.
+```
+ls private
+```
+
+You should see the dashboard, the brief, both PDFs and a `transcripts` folder.
+
+### Why `merge --ff-only` this time, not `reset --hard`
+
+`--ff-only` refuses to do anything that isn't a clean fast-forward, so it cannot
+lose work. It's the safer of the two and it's the right tool whenever your folder
+is already clean, which it is.
+
+## If it says "Not possible to fast-forward"
+
+Stop and tell me. It means your `main` has moved somewhere mine doesn't know about,
+and forcing it would be the wrong answer.
 
 ## After it works
 
-<https://github.com/TheIncredibleMsM/sma-analytics-dashboard> should show the
-new commit at the top, and the README should read 4,548 plays across 27
-recorded practices and eleven games, season 8–3.
+The repository should show ten files and no real names. Check:
+<https://github.com/TheIncredibleMsM/sma-analytics-dashboard>
 
-`sma-dec.bundle` has then done its job and can be deleted.
+Then delete `sma-clean.bundle` and `sma-dec.bundle` whenever you like — they've
+done their job.
 
-## One thing for next time
+## A note for next time
 
-Builds up to 28 October each got their own commit, because each one left a
-dated snapshot file behind. The five builds after that didn't, so they can't be
-reconstructed as separate commits — they're recorded in `CHANGELOG.md` instead
-and folded into this one.
-
-If you'd like the per-build history to resume, say so and I'll write a dated
-snapshot on every build again, the way it used to work.
+A commit that *adds* files shows them as deletions in
+`git diff --stat <commit>` before you merge, because they aren't tracked yet at
+your current commit. That's expected and not a warning sign. What matters is
+whether a file you already have appears in that list — that would mean its
+contents differ.

@@ -23,3 +23,10 @@ APPSSCRIPT-*
 *.bundle
 __t
 __test
+
+# Everything with a real person in it. The repository is public; the season is not.
+private/
+SMA Dashboard.html
+CONTINUE HERE.md
+transcripts/
+SMA_Bears_2026_*.pdf

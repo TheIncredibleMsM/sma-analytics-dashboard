@@ -8,7 +8,7 @@ the builds below were published without one and are recorded here instead.
 ## 2026-12-29d
 
 An injury period opened and never closed is an entry nobody went back to, not
-evidence that a player missed every game after it. Mickey McGuinness's wrist was
+evidence that a player missed every game after it. one player's wrist was
 logged on 22 September and left open, and the sheets were reading seven missed
 games out of it. A game row is now labelled out injured only for a period with
 both ends recorded. The summary line that counted those games is gone with it.
@@ -31,12 +31,11 @@ not the place to explain a player's season on his behalf.
   appeared gets at least one, because a section that is full for some and empty
   for others says something about the charting and would be read the other way.
 - The PDF button names the file after him, so it saves as
-  *Raine Marsh — SMA Bears 2026 season.pdf* rather than the page title.
+  *one player — the team 2026 season.pdf* rather than the page title.
 
 **Five more places the jersey-22 misattribution had survived**, all in the
-Lutheran record: a highlight, a notable, a scoring description, a 25-yard catch
-and an interception return in the yardage table, plus a tackle. All were Raine
-Marsh's.
+an early-season game record: a highlight, a notable, a scoring description, a 25-yard catch
+and an interception return in the yardage table, plus a tackle. All were one player's.
 
 ## 2026-12-29a
 
@@ -51,37 +50,37 @@ absence, and only a fraction of what coaches say is ever overheard.
   boy's sheet can never disagree with what the coaches see.
 - `gameNumOf()` prints the number on his back, not the one the dashboard files
   him under. It matches on name first: matching on the dashboard number alone
-  sent Ash Vrielink's sheet out under #22, which is Raine Marsh's game jersey.
+  sent another player's sheet out under #22, which is one player's game jersey.
 - `kickingFor()` counts extra points, which never appear in the play-by-play as
-  anyone's touch. Without it Siwoo Ahn's sheet was empty; with it, 51 of 64.
+  anyone's touch. Without it the kicker's sheet was empty; with it, 51 of 64.
 
 ## 2026-11-09a
 
-**The Baytown Christian game, won 54–8.** Charted by hand in poor visibility with
+**The a third away game game, won 54–8.** Charted by hand in poor visibility with
 nobody else taking statistics. The scoreboard readings caught a touchdown that
 went by unrecorded — 6 to 22 is two scores, and only one was narrated — so it is
 marked as a gap rather than invented.
 
-Valor Menn's injury period closed at 6 November, the day before he played and
+a player's injury period closed at 6 November, the day before he played and
 scored. The date he was cleared is not recorded, and the file says so.
 
 ## 2026-11-03b
 
 **Takeaways reconciled against the coaching staff's export.** An interception
-against Lutheran had been filed under jersey 22 and credited to Ash Vrielink in
-the turnover summary. It was Raine Marsh's, who finishes with two against
-Lutheran, one returned for a touchdown.
+against an early-season game had been filed under jersey 22 and credited to another player in
+the turnover summary. It was one player's, who finishes with two against
+an early-season game, one returned for a touchdown.
 
 ## 2026-11-03a
 
-**The Waco Valor game, lost 44–0** — missing from the site entirely. Added from
+**The a second away game game, lost 44–0** — missing from the site entirely. Added from
 the coaching staff's GameFlow export: 73 plays with exact down and distance, and
 eight tagged defensive credits. The season record becomes 7–3, matching the team
 report.
 
-**Six plays moved from jersey 22 to Raine Marsh.** Those lines went in without
+**Six plays moved from jersey 22 to one player.** Those lines went in without
 being translated out of game numbering. The dashboard files players under their
-practice number, where 22 is Ash Vrielink and Raine is 6 — so Raine's plays were
+practice number, where 22 is another player and that player is 6 — so that player's plays were
 landing on a boy who was not on the field. Two catches and 25 yards moved.
 
 ## 2026-10-31b
@@ -89,16 +88,16 @@ landing on a boy who was not on the field. Two catches and 25 yards moved.
 **Three touchdowns removed that never happened.** The parser scored a touchdown
 on any mention of the end zone, even when the rest of the sentence took it
 away — *"throws long to 22 in the end zone, but the pass does not land"*. One
-receiving touchdown each came off Raine Marsh, Alex Houston and Ash Vrielink.
+receiving touchdown each came off one player, a third player and another player.
 Team scores were never affected; only the individual columns.
 
 ## 2026-10-31a
 
-**The Bracken Christian game, lost 52–0.** Typed by hand from the sideline
+**The an away game game, lost 52–0.** Typed by hand from the sideline
 because the visitors' stand was too small and too loud to record from.
 
 **A starred line could still reach the statistics.** Several shorthand kinds — a
 snap call, a tally, a tackle, a matchup — return before the usual check for
-Maddie's asterisks, so a line she had flagged as missing or unreliable was being
+the analyst's asterisks, so a line she had flagged as missing or unreliable was being
 counted anyway. Fixed at the source, and verified against every prior game and
 practice: no existing figure moved.

@@ -74,7 +74,7 @@ function insertData_(page, data) {
 /**
  * Tells the page who is looking at it.
  *
- * Without this the dashboard has no way to know, assumes it is Maddie, and
+ * Without this the dashboard has no way to know, assumes it is the analyst, and
  * shows everyone the editing controls, the "add a play I missed" buttons and
  * the corrections banner. The owner test is done here, on the server, so it
  * cannot be faked by putting ?as=maddie in the URL.
