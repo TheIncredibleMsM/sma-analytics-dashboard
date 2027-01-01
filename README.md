@@ -9,6 +9,11 @@ name Apple mangled. A parser turns it into structured plays, and a single
 self-contained HTML page turns those into a dashboard the coaching staff opens
 behind a school Google sign-in.
 
+**This is not a concept.** It is the dashboard the San Marcos Baptist Academy Bears
+used through the 2026 season, under head coach Carson Tinker — starting long snapper
+on Alabama's 2011 and 2012 national championship teams, ten seasons in the NFL, and
+a Super Bowl ring with the Rams.
+
 ### ▶ [Open the dashboard](https://theincrediblemsm.github.io/sma-analytics-dashboard/)
 
 The whole season, running in your browser. All five tabs, filter by week, pick a
